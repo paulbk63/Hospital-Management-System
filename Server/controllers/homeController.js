@@ -1,6 +1,6 @@
 //import React from 'react'
 
-const homeController = () => {
+const homeController = (req,res) => {
     
     try {
     res.send("welcome to hospital management api")

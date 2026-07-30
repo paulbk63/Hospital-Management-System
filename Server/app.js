@@ -1,5 +1,5 @@
 const express = require("express");
-const homeRoutes = require("./routes/homeRoutes.js")
+const homeRoutes = require("./routes/homeRoutes")
 
 require("dotenv").config();
 
