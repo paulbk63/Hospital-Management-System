@@ -1,16 +1,11 @@
-
-import './App.css'
-
 function App() {
-  
+    return (
+        <div className="container mt-5">
+            <h1>Hospital Management System</h1>
 
-  return (
-   <BrowserRouter>
-   <Routes>
-   <Route path="/" element ={<Home/>} />
-   </Routes>
-   </BrowserRouter>
-  )
+            <p>Frontend is connected successfully.</p>
+        </div>
+    );
 }
 
-export default App
+export default App;
