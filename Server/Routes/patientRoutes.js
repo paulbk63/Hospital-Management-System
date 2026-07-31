@@ -1,5 +1,8 @@
 const express = require ("express")
 const authMiddleware = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
+
+
 
 const router = express.Router ();
 
@@ -9,6 +12,6 @@ router.post("/register", createPatient)
 router.get("/gety",authMiddleware, getAllPatients)
 router.get("/gety/:id", getPatientById);
 router.put("/gety/:id", updatePatient);
-router.delete("/:id", deletePatient);
+router.delete("/:id", authMiddleware, authorizeRoles("Admin"), deletePatient);
 
 module.exports = router;
