@@ -2,8 +2,9 @@ const express = require ("express")
 
 const router = express.Router ();
 
-const {createPatient } = require ("../controllers/patientController")
+const {createPatient, getAllPatients } = require ("../controllers/patientController")
 
 router.post("/register", createPatient)
+router.get("/gety", getAllPatients)
 
 module.exports = router;
