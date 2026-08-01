@@ -17,8 +17,7 @@ const cors = require("cors");
 
 const patientRoutes = require ("./routes/patientRoutes")
 const userRoutes = require("./routes/userRoutes")
-
-
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 
 const app = express();
@@ -30,6 +29,7 @@ app.use(cors());
 app.use ("/", homeRoutes)
 app.use ("/api/patients",patientRoutes);
 app.use("/api/users", userRoutes);
+app.use( "/api/dashboard",dashboardRoutes);
 
 
 

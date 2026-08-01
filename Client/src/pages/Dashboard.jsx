@@ -1,31 +1,70 @@
-import { useNavigate } from "react-router-dom";
+import MainLayout from "../layouts/MainLayout";
 
 function Dashboard() {
 
-    const navigate = useNavigate();
-
-    const logout = () => {
-
-        localStorage.removeItem("token");
-
-        navigate("/");
-
-    };
-
     return (
 
-        <div className="container mt-5">
+        <MainLayout>
 
-            <h1>Dashboard</h1>
+            <h2 className="mb-4">
 
-            <button
-                className="btn btn-danger"
-                onClick={logout}
-            >
-                Logout
-            </button>
+                Dashboard
 
-        </div>
+            </h2>
+
+            <div className="row">
+
+                <div className="col-md-4">
+
+                    <div className="card shadow-sm">
+
+                        <div className="card-body">
+
+                            <h5>Total Patients</h5>
+
+                            <h2>0</h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className="col-md-4">
+
+                    <div className="card shadow-sm">
+
+                        <div className="card-body">
+
+                            <h5>Total Doctors</h5>
+
+                            <h2>0</h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className="col-md-4">
+
+                    <div className="card shadow-sm">
+
+                        <div className="card-body">
+
+                            <h5>Appointments</h5>
+
+                            <h2>0</h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </MainLayout>
 
     );
 
