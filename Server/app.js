@@ -9,6 +9,8 @@ dns.setServers(["8.8.8.8","1.1.1.1"])
 const express = require("express");
 const homeRoutes = require("./routes/homeRoutes")
 const connectDB = require("./config/db");
+const cors = require("cors");
+
 
 
 
@@ -16,12 +18,15 @@ const connectDB = require("./config/db");
 const patientRoutes = require ("./routes/patientRoutes")
 const userRoutes = require("./routes/userRoutes")
 
+
+
+
 const app = express();
 
 // Middleware
 app.use(express.json());
 
-
+app.use(cors());
 app.use ("/", homeRoutes)
 app.use ("/api/patients",patientRoutes);
 app.use("/api/users", userRoutes);
