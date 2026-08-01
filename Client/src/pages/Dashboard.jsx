@@ -1,5 +1,34 @@
+import { useNavigate } from "react-router-dom";
+
 function Dashboard() {
-    return <h1 >Dashboard</h1>;
+
+    const navigate = useNavigate();
+
+    const logout = () => {
+
+        localStorage.removeItem("token");
+
+        navigate("/");
+
+    };
+
+    return (
+
+        <div className="container mt-5">
+
+            <h1>Dashboard</h1>
+
+            <button
+                className="btn btn-danger"
+                onClick={logout}
+            >
+                Logout
+            </button>
+
+        </div>
+
+    );
+
 }
 
 export default Dashboard;
