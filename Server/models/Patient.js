@@ -46,6 +46,9 @@ const patientSchema = new mongoose.Schema(
         enum: ["Aadhaar","Passport","Driving Licence","Voter ID"],
         required: true
     },
+    idProofNumber: {
+    type: String
+},
     allergies: {
         type: String,
         default: "None"

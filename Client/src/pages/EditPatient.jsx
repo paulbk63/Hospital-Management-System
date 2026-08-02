@@ -11,43 +11,119 @@ function EditPatient() {
     const { id } = useParams();
 
     const [formData, setFormData] = useState({
-        // patient fields
+        name: "",
+        dob: "",
+        gender: "",
+        bloodGroup: "",
+        phone: "",
+        address: "",
+        maritalStatus: "",
+        idProofType: "",
+        idProofNumber: "",
+        height: "",
+        weight: "",
+        allergies: ""
     });
 
     useEffect(() => {
 
-        // Fetch patient by ID
         fetchPatient();
 
     }, []);
 
-    const handleChange = () => {
 
-        // Update state
-
-    };
-
-    const handleSubmit = async () => {
-
-        // Update patient
-
-    };
-
+    const formatDateForInput = (date) =>
+    date ? date.substring(0, 10) : "";
 
     const fetchPatient = async () => {
 
-        const token = localStorage.getItem("token");
+        try {
 
-        const response = await api.get(
-            `/patients/${id}`,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
+            const token = localStorage.getItem("token");
+
+            const response = await api.get(
+
+                `/patients/gety/${id}`,
+
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            }
-        );
 
-        setFormData(response.data.data);
+            );
+
+            setFormData({
+
+                ...response.data.data,
+
+               dob: formatDateForInput(response.data.data.dob)
+
+            });
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            alert("Unable to load patient");
+
+        }
+
+    };
+
+    const handleChange = (e) => {
+
+        setFormData({
+
+            ...formData,
+
+            [e.target.name]: e.target.value
+
+        });
+
+    };
+
+    const handleSubmit = async (e) => {
+
+        e.preventDefault();
+
+        try {
+
+            const token = localStorage.getItem("token");
+
+            await api.put(
+
+                `/patients/gety/${id}`,
+
+                formData,
+
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+
+            );
+
+            alert("Patient Updated Successfully");
+
+            navigate("/patients");
+
+        }
+
+        catch (error) {
+
+            alert(
+
+                error.response?.data?.message ||
+
+                "Update Failed"
+
+            );
+
+        }
 
     };
 
@@ -55,7 +131,11 @@ function EditPatient() {
 
         <MainLayout>
 
-            <h2>Edit Patient</h2>
+            <h2 className="mb-4">
+
+                Edit Patient
+
+            </h2>
 
             <PatientForm
                 formData={formData}

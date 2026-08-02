@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 function Patients() {
 
     const [patients, setPatients] = useState([]);
+    const [search, setSearch] = useState("");
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
 
@@ -32,13 +34,16 @@ function Patients() {
 
             setPatients(response.data.data);
 
-            setLoading(false);
-
         }
 
         catch (error) {
 
             console.error(error);
+
+        }
+
+        finally {
+
             setLoading(false);
 
         }
@@ -59,7 +64,7 @@ function Patients() {
             const token = localStorage.getItem("token");
 
             await api.delete(
-                `/patients/delete/${id}`,
+                `/patients/${id}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -82,7 +87,7 @@ function Patients() {
 
     };
 
-    const [search, setSearch] = useState("");
+
 
 
     const filteredPatients = patients.filter((patient) =>
@@ -91,7 +96,7 @@ function Patients() {
 
 
 
-    const [loading, setLoading] = useState(true);
+
 
 
     const navigate = useNavigate();
@@ -130,15 +135,25 @@ function Patients() {
 
             </div>
 
+
+            <div className="row mb-3">
+
+                <div className="col-md-5">
+
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Search patient..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+
+                </div>
+
+            </div>
+
             <table className="table table-bordered table-hover">
 
-                <input
-                    type="text"
-                    className="form-control mb-3"
-                    placeholder="Search by patient name..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
 
                 <thead className="table-dark">
 
@@ -159,33 +174,60 @@ function Patients() {
                 </thead>
 
                 <tbody>
-                    {filteredPatients.map((patient) => (
-                        <tr key={patient._id}>
-                            <td>{patient.name}</td>
-                            <td>{patient.phone}</td>
-                            <td>{patient.bloodGroup}</td>
-                            <td>{patient.gender}</td>
 
-                            <td>
+                    {filteredPatients.length === 0 ? (
 
-                                <button
-                                    className="btn btn-warning btn-sm me-2"
-                                    onClick={() => navigate(`/patients/edit/${patient._id}`)}
-                                >
-                                    Edit
-                                </button>
+                        <tr>
 
-                                <button
-                                    className="btn btn-danger btn-sm"
-                                    onClick={() => deletePatient(patient._id)}
-                                >
-                                    Delete
-                                </button>
+                            <td
+                                colSpan="5"
+                                className="text-center text-danger"
+                            >
+
+                                No Patients Found
 
                             </td>
 
                         </tr>
-                    ))}
+
+                    ) : (
+
+                        filteredPatients.map((patient) => (
+
+                            <tr key={patient._id}>
+
+                                <td>{patient.name}</td>
+
+                                <td>{patient.phone}</td>
+
+                                <td>{patient.bloodGroup}</td>
+
+                                <td>{patient.gender}</td>
+
+                                <td>
+
+                                    <button
+                                        className="btn btn-warning btn-sm me-2"
+                                        onClick={() => navigate(`/patients/edit/${patient._id}`)}
+                                    >
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        className="btn btn-danger btn-sm"
+                                        onClick={() => deletePatient(patient._id)}
+                                    >
+                                        Delete
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        ))
+
+                    )}
+
                 </tbody>
 
             </table>

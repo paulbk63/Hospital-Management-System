@@ -8,6 +8,7 @@ import Appointments from "./pages/Appointments";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AddPatient from "./pages/AddPatient";
+import EditPatient from "./pages/EditPatient";
 
 
 
