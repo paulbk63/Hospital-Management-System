@@ -1,5 +1,199 @@
+import { useEffect, useState } from "react";
+import api from "../services/api";
+import MainLayout from "../layouts/MainLayout";
+import { useNavigate } from "react-router-dom";
+
 function Patients() {
-    return <h1>Patients Page</h1>;
+
+    const [patients, setPatients] = useState([]);
+
+    useEffect(() => {
+
+        fetchPatients();
+
+    }, []);
+
+    const fetchPatients = async () => {
+
+        setLoading(true);
+
+        try {
+
+            const token = localStorage.getItem("token");
+
+            const response = await api.get(
+                "/patients/gety",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setPatients(response.data.data);
+
+            setLoading(false);
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+            setLoading(false);
+
+        }
+
+    };
+
+
+    const deletePatient = async (id) => {
+
+        const confirmDelete = window.confirm(
+            "Are you sure you want to delete this patient?"
+        );
+
+        if (!confirmDelete) return;
+
+        try {
+
+            const token = localStorage.getItem("token");
+
+            await api.delete(
+                `/patients/delete/${id}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            alert("Patient deleted successfully");
+
+            fetchPatients();
+
+        } catch (error) {
+
+            alert(
+                error.response?.data?.message ||
+                "Delete Failed"
+            );
+
+        }
+
+    };
+
+    const [search, setSearch] = useState("");
+
+
+    const filteredPatients = patients.filter((patient) =>
+        patient.name.toLowerCase().includes(search.toLowerCase())
+    );
+
+
+
+    const [loading, setLoading] = useState(true);
+
+
+    const navigate = useNavigate();
+
+
+
+
+    if (loading) {
+
+        return (
+
+            <MainLayout>
+
+                <h3>Loading patients...</h3>
+
+            </MainLayout>
+
+        );
+
+    }
+
+    return (
+
+        <MainLayout>
+
+            <div className="d-flex justify-content-between mb-3">
+
+                <h2>Patients</h2>
+
+                <button
+                    className="btn btn-success"
+                    onClick={() => navigate("/patients/add")}
+                >
+                    Add Patient
+                </button>
+
+            </div>
+
+            <table className="table table-bordered table-hover">
+
+                <input
+                    type="text"
+                    className="form-control mb-3"
+                    placeholder="Search by patient name..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
+
+                <thead className="table-dark">
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Phone</th>
+
+                        <th>Blood Group</th>
+
+                        <th>Gender</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                    {filteredPatients.map((patient) => (
+                        <tr key={patient._id}>
+                            <td>{patient.name}</td>
+                            <td>{patient.phone}</td>
+                            <td>{patient.bloodGroup}</td>
+                            <td>{patient.gender}</td>
+
+                            <td>
+
+                                <button
+                                    className="btn btn-warning btn-sm me-2"
+                                    onClick={() => navigate(`/patients/edit/${patient._id}`)}
+                                >
+                                    Edit
+                                </button>
+
+                                <button
+                                    className="btn btn-danger btn-sm"
+                                    onClick={() => deletePatient(patient._id)}
+                                >
+                                    Delete
+                                </button>
+
+                            </td>
+
+                        </tr>
+                    ))}
+                </tbody>
+
+            </table>
+
+        </MainLayout>
+
+    );
+
 }
 
 export default Patients;

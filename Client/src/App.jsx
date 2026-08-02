@@ -7,6 +7,9 @@ import Doctors from "./pages/Doctors";
 import Appointments from "./pages/Appointments";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AddPatient from "./pages/AddPatient";
+
+
 
 function App() {
   return (
@@ -51,7 +54,26 @@ function App() {
           }
         />
 
+
+        <Route
+          path="/patients/add"
+          element={
+            <ProtectedRoute>
+              <AddPatient />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="*" element={<NotFound />} />
+
+        <Route
+          path="/patients/edit/:id"
+          element={
+            <ProtectedRoute>
+              <EditPatient />
+            </ProtectedRoute>
+          }
+        />
 
       </Routes>
     </BrowserRouter>
