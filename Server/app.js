@@ -18,6 +18,7 @@ const cors = require("cors");
 const patientRoutes = require ("./routes/patientRoutes")
 const userRoutes = require("./routes/userRoutes")
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const doctorRoutes = require("./routes/doctorRoutes");
 
 
 const app = express();
@@ -30,7 +31,7 @@ app.use ("/", homeRoutes)
 app.use ("/api/patients",patientRoutes);
 app.use("/api/users", userRoutes);
 app.use( "/api/dashboard",dashboardRoutes);
-
+app.use("/api/doctors", doctorRoutes);
 
 
 // Test Route
