@@ -3,6 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import PatientForm from "../components/PatientForm";
 import api from "../services/api";
+import { toast } from "react-toastify";
+
 
 function EditPatient() {
 
@@ -67,7 +69,7 @@ function EditPatient() {
 
             console.error(error);
 
-            alert("Unable to load patient");
+            toast.error("Unable to load patient");
 
         }
 
@@ -107,7 +109,7 @@ function EditPatient() {
 
             );
 
-            alert("Patient Updated Successfully");
+            toast.success("Patient Updated Successfully");
 
             navigate("/patients");
 
@@ -115,7 +117,7 @@ function EditPatient() {
 
         catch (error) {
 
-            alert(
+            toast.error(
 
                 error.response?.data?.message ||
 

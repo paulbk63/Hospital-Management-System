@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import api from "../services/api";
 import MainLayout from "../layouts/MainLayout";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+
 
 function Doctors() {
 
@@ -70,7 +72,7 @@ function Doctors() {
 
             );
 
-            alert("Doctor deleted successfully");
+            toast.success("Doctor deleted successfully");
 
             fetchDoctors();
 
@@ -78,7 +80,7 @@ function Doctors() {
 
         catch (error) {
 
-            alert(
+            toast.error(
                 error.response?.data?.message ||
                 "Delete Failed"
             );

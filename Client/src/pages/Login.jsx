@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
+import { toast } from "react-toastify";
 
 function Login() {
 
@@ -30,7 +31,7 @@ function Login() {
                 response.data.token
             );
 
-            alert("Login Successful");
+            toast.success("Login Successful");
 
             navigate("/dashboard");
 
@@ -43,7 +44,7 @@ function Login() {
 
     console.log(error.response?.data);
 
-    alert(
+    toast.error(
         error.response?.data?.message || "Login Failed"
     );
 

@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import DoctorForm from "../components/DoctorForm";
 import api from "../services/api";
+import { toast } from "react-toastify";
+
 
 function AddPatient() {
 
@@ -55,13 +57,13 @@ function AddPatient() {
                 }
             );
 
-            alert("Patient Added Successfully");
+            toast.success("Doctor Added Successfully");
 
-            navigate("/patients");
+            navigate("/doctors");
 
         } catch (error) {
 
-            alert(error.response?.data?.message || "Failed to Add Patient");
+            toast.error(error.response?.data?.message || "Failed to Add Doctor");
 
         }
 

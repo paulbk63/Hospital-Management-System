@@ -3,6 +3,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import AppointmentForm from "../components/AppointmentForm";
 import api from "../services/api";
+import { toast } from "react-toastify";
+
 
 function EditAppointment() {
 
@@ -68,7 +70,7 @@ function EditAppointment() {
 
             console.error(error);
 
-            alert("Unable to load appointment");
+            toast.error("Unable to load appointment");
 
         }
 
@@ -112,7 +114,7 @@ function EditAppointment() {
 
             );
 
-            alert("Appointment Updated Successfully");
+            toast.success("Appointment Updated Successfully");
 
             navigate("/appointments");
 
@@ -120,7 +122,7 @@ function EditAppointment() {
 
         catch (error) {
 
-            alert(
+            toast.error(
 
                 error.response?.data?.message ||
 

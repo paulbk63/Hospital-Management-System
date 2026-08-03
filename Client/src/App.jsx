@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -116,6 +118,11 @@ function App() {
         />
 
       </Routes>
+
+      <ToastContainer
+          position="top-right"
+          autoClose={3000}
+        />
     </BrowserRouter>
   );
 }
