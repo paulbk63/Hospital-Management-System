@@ -12,6 +12,10 @@ function Dashboard() {
         appointments: 0
     });
 
+    const [recentPatients, setRecentPatients] = useState([]);
+
+    const [recentAppointments, setRecentAppointments] = useState([]);
+
     useEffect(() => {
 
         const fetchStats = async () => {
@@ -30,6 +34,10 @@ function Dashboard() {
                 );
 
                 setStats(response.data);
+
+                setRecentPatients(response.data.recentPatients);
+
+                setRecentAppointments(response.data.recentAppointments);
 
             } catch (error) {
 
@@ -68,60 +76,72 @@ function Dashboard() {
 
             <div className="row">
 
-                <div className="col-md-4">
+                <div className="col-lg-3 col-md-6 mb-4">
 
-                    <div className="card shadow-sm">
+                    <div className="card text-white bg-primary shadow">
 
                         <div className="card-body">
 
-                            <h5>Total Patients</h5>
+                            <h5>
+                                <i className="bi bi-people-fill me-2"></i>
+                                Total Patients
+                            </h5>
 
-                            <h2>{stats.patients}</h2>
+                            <h1>{stats.patients}</h1>
                         </div>
 
                     </div>
 
                 </div>
 
-                <div className="col-md-4">
+                <div className="col-lg-3 col-md-6 mb-4">
 
-                    <div className="card shadow-sm">
+                    <div className="card text-white bg-success shadow">
 
                         <div className="card-body">
 
-                            <h5>Total Doctors</h5>
+                            <h5>
+                                <i className="bi bi-heart-pulse-fill me-2"></i>
+                                Total Doctors
+                            </h5>
 
-                            <h2>{stats.doctors}</h2>
+                            <h1>{stats.doctors}</h1>
                         </div>
 
                     </div>
 
                 </div>
 
-                <div className="col-md-4">
+                <div className="col-lg-3 col-md-6 mb-4">
 
-                    <div className="card shadow-sm">
+                    <div className="card text-white bg-warning shadow">
 
                         <div className="card-body">
 
-                            <h5>Appointments</h5>
+                            <h5>
+                                <i className="bi bi-calendar-check-fill me-2"></i>
+                                Appointments
+                            </h5>
 
-                            <h2>{stats.appointments}</h2>
+                            <h1>{stats.appointments}</h1>
                         </div>
 
                     </div>
 
                 </div>
 
-                <div className="col-md-4">
+                <div className="col-lg-3 col-md-6 mb-4">
 
-                    <div className="card shadow-sm">
+                    <div className="card text-white bg-dark shadow">
 
                         <div className="card-body">
 
-                            <h5>Total Users</h5>
+                            <h5>
+                                <i className="bi bi-person-badge-fill me-2"></i>
+                                Total Users
+                            </h5>
 
-                            <h2>{stats.users}</h2>
+                            <h1>{stats.users}</h1>
 
                         </div>
 
@@ -130,6 +150,124 @@ function Dashboard() {
                 </div>
 
             </div>
+
+            <div className="card mt-4 shadow">
+
+                <div className="card-body">
+
+                    <h4>Recent Patients</h4>
+
+                    <table className="table table-hover table-striped">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Name</th>
+
+                                <th>Phone</th>
+
+                                <th>Blood Group</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {recentPatients.map((patient) => (
+
+                                <tr key={patient._id}>
+
+                                    <td>{patient.name}</td>
+
+                                    <td>{patient.phone}</td>
+
+                                    <td>{patient.bloodGroup}</td>
+
+                                </tr>
+
+                            ))}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div className="card mt-4 shadow">
+
+                <div className="card-body">
+
+                    <h4>Recent Appointments</h4>
+
+                    <table className="table table-hover table-striped">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Patient</th>
+
+                                <th>Doctor</th>
+
+                                <th>Date</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {recentAppointments.map((appointment) => (
+
+                                <tr key={appointment._id}>
+
+                                    <td>{appointment.patient?.name}</td>
+
+                                    <td>{appointment.doctor?.name}</td>
+
+                                    <td>
+
+                                        {appointment.appointmentDate?.substring(0, 10)}
+
+                                    </td>
+
+                                    <td><td>
+
+                                        <span
+                                            className={`badge ${appointment.status === "Completed"
+                                                    ? "bg-success"
+                                                    : appointment.status === "Scheduled"
+                                                        ? "bg-warning text-dark"
+                                                        : "bg-danger"
+                                                }`}
+                                        >
+
+                                            {appointment.status}
+
+                                        </span>
+
+                                    </td></td>
+
+                                </tr>
+
+                            ))}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
 
         </MainLayout>
 
