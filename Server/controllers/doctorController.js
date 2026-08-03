@@ -71,7 +71,7 @@ const getDoctorById = async (req, res) => {
     }
 };
 
-const updateDoctor = async (req, res) => {
+const updatedDoctor = async (req, res) => {
 
     try {
 
@@ -136,4 +136,4 @@ const deleteDoctor = async (req, res) => {
 };
 
 
-module.exports = {createDoctor, getAllDoctors, getDoctorById, updateDoctor, deleteDoctor};
+module.exports = {createDoctor, getAllDoctors, getDoctorById, updatedDoctor, deleteDoctor};

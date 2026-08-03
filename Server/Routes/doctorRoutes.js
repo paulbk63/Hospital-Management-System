@@ -12,7 +12,7 @@ const {
 
     getDoctorById,
 
-    updateDoctor,
+    updatedDoctor,
 
     deleteDoctor
 
@@ -39,7 +39,7 @@ router.get(
 router.put(
     "/gety/:id",
     authMiddleware,
-    updateDoctor
+    updatedDoctor
 );
 
 router.delete(
