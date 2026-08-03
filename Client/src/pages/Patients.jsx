@@ -8,6 +8,7 @@ function Patients() {
     const [patients, setPatients] = useState([]);
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
+    
 
     useEffect(() => {
 

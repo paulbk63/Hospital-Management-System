@@ -46,12 +46,25 @@ function Dashboard() {
     return (
 
         <MainLayout>
+            <div className="d-flex justify-content-between align-items-center mb-4">
 
-            <h2 className="mb-4">
+                <div>
 
-                Dashboard
+                    <h2 className="fw-bold">
 
-            </h2>
+                        Hospital Dashboard
+
+                    </h2>
+
+                    <p className="text-muted">
+
+                        Welcome to the Hospital Management System
+
+                    </p>
+
+                </div>
+
+            </div>
 
             <div className="row">
 

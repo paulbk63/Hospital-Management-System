@@ -11,6 +11,8 @@ import AddPatient from "./pages/AddPatient";
 import EditPatient from "./pages/EditPatient";
 import AddDoctor from "./pages/AddDoctor";
 import EditDoctor from "./pages/EditDoctor";
+import AddAppointment from "./pages/AddAppointment";
+import EditAppointment from "./pages/EditAppointment";
 
 
 function App() {
@@ -70,6 +72,24 @@ function App() {
           element={
             <ProtectedRoute>
               <Appointments />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/appointments/add"
+          element={
+            <ProtectedRoute>
+              <AddAppointment />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/appointments/edit/:id"
+          element={
+            <ProtectedRoute>
+              <EditAppointment />
             </ProtectedRoute>
           }
         />

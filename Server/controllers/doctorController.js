@@ -4,19 +4,19 @@ const createDoctor = async (req,res) => {
     try {
         const doctor = new Doctor(req.body);
 
-        const savedPatient = await doctor.save();
+        const savedDoctor = await doctor.save();
 
         res.status(201).json ({
             success: true,
             message: "Doctor registered sucessfully",
-            data: savedPatient
+            data: savedDoctor
         });
     }
 
         catch(error)
         {
             res.status(500).json ({
-                success: true,
+                success: false,
                 message: error.message
             });
         }
@@ -26,12 +26,12 @@ const createDoctor = async (req,res) => {
 const getAllDoctors = async (req,res) => {
 
     try {
-        const patients = await Doctor.find ();
+        const doctors = await Doctor.find ();
 
         res.status(200).json ({
             success: true,
-            count: patients.length,
-            data: patients
+            count: doctors.length,
+            data: doctors
         });
     }
 
@@ -94,7 +94,7 @@ const updateDoctor = async (req, res) => {
         res.status(200).json({
             success: true,
             message: "Doctor updated successfully",
-            data: updatedPatient
+            data: updatedDoctor
         });
 
     } catch (error) {

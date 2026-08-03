@@ -1,5 +1,7 @@
 const Patient = require("../models/Patient");
 const User = require("../models/User");
+const Appointment = require("../models/Appointment")
+const Doctor = require("../models/Doctor")
 
 const getDashboardStats = async (req, res) => {
 
@@ -9,6 +11,30 @@ const getDashboardStats = async (req, res) => {
 
         const totalUsers = await User.countDocuments();
 
+        const totalAppointments = await Appointment.countDocuments();
+
+        const totalDoctors = await Doctor.countDocuments();
+
+
+        const recentPatients = await Patient.find()
+
+        .sort({ createdAt: -1 })
+
+        .limit(5);
+
+
+
+        const recentAppointments = await Appointment.find()
+
+        .populate("patient")
+
+        .populate("doctor")
+
+        .sort({ createdAt: -1 })
+
+        .limit(5);
+
+
         res.status(200).json({
 
             success: true,
@@ -17,9 +43,13 @@ const getDashboardStats = async (req, res) => {
 
             users: totalUsers,
 
-            doctors: 0,
+            doctors: totalDoctors,
 
-            appointments: 0
+            appointments: totalAppointments,
+
+            recentPatients,
+
+            recentAppointments
 
         });
 

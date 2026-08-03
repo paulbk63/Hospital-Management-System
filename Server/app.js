@@ -19,6 +19,7 @@ const patientRoutes = require ("./routes/patientRoutes")
 const userRoutes = require("./routes/userRoutes")
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const doctorRoutes = require("./routes/doctorRoutes");
+const appointmentRoutes = require("./routes/appointmentRoutes");
 
 
 const app = express();
@@ -32,7 +33,7 @@ app.use ("/api/patients",patientRoutes);
 app.use("/api/users", userRoutes);
 app.use( "/api/dashboard",dashboardRoutes);
 app.use("/api/doctors", doctorRoutes);
-
+app.use("/api/appointments", appointmentRoutes);
 
 // Test Route
 // app.get("/", (req, res) => {
