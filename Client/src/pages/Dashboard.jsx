@@ -1,15 +1,26 @@
 import MainLayout from "../layouts/MainLayout";
 import { useState, useEffect } from "react";
 import api from "../services/api";
+import BarChart from "../components/charts/BarChart";
+import PieChart from "../components/charts/PieChart";
 
 
 function Dashboard() {
 
     const [stats, setStats] = useState({
+
         patients: 0,
+
         users: 0,
+
         doctors: 0,
-        appointments: 0
+
+        appointments: 0,
+
+        paidBills: 0,
+
+        pendingBills: 0
+
     });
 
     const [recentPatients, setRecentPatients] = useState([]);
@@ -151,6 +162,61 @@ function Dashboard() {
 
             </div>
 
+
+            <hr className="my-5" />
+
+            <div className="row">
+
+                <div className="col-md-6 mb-4">
+
+                    <div className="card shadow">
+
+                        <div className="card-body">
+
+                            <h5 className="mb-3">
+
+                                Appointment Analytics
+
+                            </h5>
+
+                            <BarChart
+                                appointments={stats.appointments}
+                            />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className="col-md-6 mb-4">
+
+                    <div className="card shadow">
+
+                        <div className="card-body">
+
+                            <h5 className="mb-3">
+
+                                Bill Payment Status
+
+                            </h5>
+
+                            <PieChart
+
+                                paid={stats.paidBills}
+
+                                pending={stats.pendingBills}
+
+                            />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
             <div className="card mt-4 shadow">
 
                 <div className="card-body">
@@ -242,10 +308,10 @@ function Dashboard() {
 
                                         <span
                                             className={`badge ${appointment.status === "Completed"
-                                                    ? "bg-success"
-                                                    : appointment.status === "Scheduled"
-                                                        ? "bg-warning text-dark"
-                                                        : "bg-danger"
+                                                ? "bg-success"
+                                                : appointment.status === "Scheduled"
+                                                    ? "bg-warning text-dark"
+                                                    : "bg-danger"
                                                 }`}
                                         >
 

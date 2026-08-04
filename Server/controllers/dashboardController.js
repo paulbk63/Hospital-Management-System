@@ -2,6 +2,7 @@ const Patient = require("../models/Patient");
 const User = require("../models/User");
 const Appointment = require("../models/Appointment")
 const Doctor = require("../models/Doctor")
+const Bill = require("../models/Bill");
 
 const getDashboardStats = async (req, res) => {
 
@@ -14,6 +15,10 @@ const getDashboardStats = async (req, res) => {
         const totalAppointments = await Appointment.countDocuments();
 
         const totalDoctors = await Doctor.countDocuments();
+
+        const paidBills = await Bill.countDocuments({paymentStatus: "Paid"});
+
+        const pendingBills = await Bill.countDocuments({paymentStatus: "Pending"});
 
 
         const recentPatients = await Patient.find()
@@ -49,7 +54,11 @@ const getDashboardStats = async (req, res) => {
 
             recentPatients,
 
-            recentAppointments
+            recentAppointments,
+
+            paidBills,
+
+            pendingBills
 
         });
 
