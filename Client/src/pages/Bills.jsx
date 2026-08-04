@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import api from "../services/api";
 import { toast } from "react-toastify";
+import { generateInvoice } from "../utils/pdfGenerator";
+
+
 
 function Bills() {
 
@@ -170,6 +173,8 @@ function Bills() {
 
                         <th>Bill No</th>
 
+                        <th> Bill Date</th>
+
                         <th>Patient</th>
 
                         <th>Total</th>
@@ -202,6 +207,8 @@ function Bills() {
 
                             <tr key={bill._id}>
 
+                                <td>{new Date(bill.createdAt).toLocaleDateString()} </td>
+
                                 <td>{bill.billNumber}</td>
 
                                 <td>{bill.patient?.name}</td>
@@ -212,15 +219,13 @@ function Bills() {
 
                                     <span
 
-                                        className={`badge ${
-
-                                            bill.paymentStatus === "Paid"
+                                        className={`badge ${bill.paymentStatus === "Paid"
 
                                                 ? "bg-success"
 
                                                 : "bg-warning text-dark"
 
-                                        }`}
+                                            }`}
 
                                     >
 
@@ -233,35 +238,26 @@ function Bills() {
                                 <td>
 
                                     <button
-
                                         className="btn btn-warning btn-sm me-2"
-
-                                        onClick={() =>
-
-                                            navigate(`/bills/edit/${bill._id}`)
-
-                                        }
-
+                                        onClick={() => navigate(`/bills/edit/${bill._id}`)}
                                     >
-
                                         Edit
-
                                     </button>
 
                                     <button
-
-                                        className="btn btn-danger btn-sm"
-
-                                        onClick={() =>
-
-                                            deleteBill(bill._id)
-
-                                        }
-
+                                        className="btn btn-danger btn-sm me-2"
+                                        onClick={() => deleteBill(bill._id)}
                                     >
-
                                         Delete
+                                    </button>
 
+                                    <button
+                                        className="btn btn-primary btn-sm"
+                                        onClick={() => generateInvoice(bill)}
+                                    >
+                                        <i className="bi bi-file-earmark-pdf me-1"></i>
+
+                                        Invoice
                                     </button>
 
                                 </td>
@@ -282,4 +278,4 @@ function Bills() {
 
 }
 
-export default Bills;
+export default Bills;   
