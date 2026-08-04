@@ -15,14 +15,16 @@ import AddDoctor from "./pages/AddDoctor";
 import EditDoctor from "./pages/EditDoctor";
 import AddAppointment from "./pages/AddAppointment";
 import EditAppointment from "./pages/EditAppointment";
-
+import Home from "./pages/Home";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
 
-        <Route path="/" element={<Login />} />
+        <Route path="/" element={<Home />} />
+
+        <Route path="/login" element={<Login />} />
 
         <Route
           path="/dashboard"
@@ -120,9 +122,9 @@ function App() {
       </Routes>
 
       <ToastContainer
-          position="top-right"
-          autoClose={3000}
-        />
+        position="top-right"
+        autoClose={3000}
+      />
     </BrowserRouter>
   );
 }
