@@ -11,11 +11,15 @@ function Dashboard() {
 
         patients: 0,
 
-        users: 0,
-
         doctors: 0,
 
         appointments: 0,
+
+        users: 0,
+
+        medicines: 0,
+
+        lowStockMedicines: 0,
 
         paidBills: 0,
 
@@ -153,6 +157,98 @@ function Dashboard() {
                             </h5>
 
                             <h1>{stats.users}</h1>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div className="row">
+
+                <div className="col-lg-3 col-md-6 mb-4">
+
+                    <div className="card text-white bg-info shadow">
+
+                        <div className="card-body">
+
+                            <h5>
+
+                                <i className="bi bi-capsule-pill me-2"></i>
+
+                                Medicines
+
+                            </h5>
+
+                            <h1>{stats.medicines}</h1>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className="col-lg-3 col-md-6 mb-4">
+
+                    <div className="card text-white bg-danger shadow">
+
+                        <div className="card-body">
+
+                            <h5>
+
+                                <i className="bi bi-exclamation-triangle-fill me-2"></i>
+
+                                Low Stock
+
+                            </h5>
+
+                            <h1>{stats.lowStockMedicines}</h1>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className="col-lg-3 col-md-6 mb-4">
+
+                    <div className="card text-white bg-success shadow">
+
+                        <div className="card-body">
+
+                            <h5>
+
+                                <i className="bi bi-cash-coin me-2"></i>
+
+                                Paid Bills
+
+                            </h5>
+
+                            <h1>{stats.paidBills}</h1>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className="col-lg-3 col-md-6 mb-4">
+
+                    <div className="card text-white bg-secondary shadow">
+
+                        <div className="card-body">
+
+                            <h5>
+
+                                <i className="bi bi-hourglass-split me-2"></i>
+
+                                Pending Bills
+
+                            </h5>
+
+                            <h1>{stats.pendingBills}</h1>
 
                         </div>
 
@@ -304,7 +400,7 @@ function Dashboard() {
 
                                     </td>
 
-                                    <td><td>
+                                    <td>
 
                                         <span
                                             className={`badge ${appointment.status === "Completed"
@@ -319,7 +415,7 @@ function Dashboard() {
 
                                         </span>
 
-                                    </td></td>
+                                    </td>
 
                                 </tr>
 

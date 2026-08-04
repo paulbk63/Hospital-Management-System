@@ -68,6 +68,16 @@ function Sidebar() {
 
                 </li>
 
+                <li className="nav-item">
+                    <Link
+                        to="/medicines"
+                        className="nav-link"
+                    >
+                        <i className="bi bi-capsule me-2"></i>
+                        Medicines
+                    </Link>
+                </li>
+
                 <li className="nav-item mt-5">
 
                     <button

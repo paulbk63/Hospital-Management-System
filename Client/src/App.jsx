@@ -19,6 +19,9 @@ import Home from "./pages/Home";
 import Bills from "./pages/Bills";
 import AddBill from "./pages/AddBill";
 import EditBill from "./pages/EditBill";
+import Medicines from "./pages/Medicines";
+import AddMedicine from "./pages/AddMedicine";
+import EditMedicine from "./pages/EditMedicine";
 
 
 function App() {
@@ -149,6 +152,19 @@ function App() {
               <EditPatient />
             </ProtectedRoute>
           }
+        />
+
+
+        <Route path="/medicines" element={<Medicines />} />
+
+        <Route path="/medicines/add" element={<AddMedicine />} />
+
+        <Route
+
+          path="/medicines/edit/:id"
+
+          element={<EditMedicine />}
+
         />
 
       </Routes>

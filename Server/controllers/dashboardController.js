@@ -3,6 +3,7 @@ const User = require("../models/User");
 const Appointment = require("../models/Appointment")
 const Doctor = require("../models/Doctor")
 const Bill = require("../models/Bill");
+const Medicine = require("../models/Medicine");
 
 const getDashboardStats = async (req, res) => {
 
@@ -16,9 +17,14 @@ const getDashboardStats = async (req, res) => {
 
         const totalDoctors = await Doctor.countDocuments();
 
+        const totalBills = await Bill.countDocuments();
+
         const paidBills = await Bill.countDocuments({paymentStatus: "Paid"});
 
         const pendingBills = await Bill.countDocuments({paymentStatus: "Pending"});
+        const totalMedicines = await Medicine.countDocuments();
+
+        const lowStockMedicines = await Medicine.countDocuments({ stock: { $lte: 10 }});
 
 
         const recentPatients = await Patient.find()
@@ -26,6 +32,8 @@ const getDashboardStats = async (req, res) => {
         .sort({ createdAt: -1 })
 
         .limit(5);
+
+        
 
 
 
@@ -40,27 +48,44 @@ const getDashboardStats = async (req, res) => {
         .limit(5);
 
 
+        const recentBills = await Bill.find()
+
+        .populate("patient")
+
+        .sort({ createdAt: -1 })
+
+        .limit(5);
+
+
         res.status(200).json({
 
-            success: true,
+    success: true,
 
-            patients: totalPatients,
+    patients: totalPatients,
 
-            users: totalUsers,
+    users: totalUsers,
 
-            doctors: totalDoctors,
+    doctors: totalDoctors,
 
-            appointments: totalAppointments,
+    appointments: totalAppointments,
 
-            recentPatients,
+    bills: totalBills,
 
-            recentAppointments,
+    paidBills,
 
-            paidBills,
+    pendingBills,
 
-            pendingBills
+    medicines: totalMedicines,
 
-        });
+    lowStockMedicines,
+
+    recentPatients,
+
+    recentAppointments,
+
+    recentBills
+
+});
 
     }
 
