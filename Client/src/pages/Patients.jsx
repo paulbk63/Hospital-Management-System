@@ -162,15 +162,15 @@ function Patients() {
 
                     <tr>
 
-                        <th>Name</th>
+                        <th>Name <span className="text-danger ms-1">*</span></th>
 
-                        <th>Phone</th>
+                        <th>Phone <span className="text-danger ms-1">*</span> </th>
 
-                        <th>Blood Group</th>
+                        <th>Blood Group<span className="text-danger ms-1">*</span> </th>
 
-                        <th>Gender</th>
+                        <th>Gender<span className="text-danger ms-1">*</span> </th>
 
-                        <th>Actions</th>
+                        <th>Actions <span className="text-danger ms-1">*</span> </th>
 
                     </tr>
 

@@ -51,7 +51,7 @@ function BillForm({
 
             <div className="mb-3">
 
-                <label>Consultation Fee</label>
+                <label>Consultation Fee <span className="text-danger ms-1">*</span> </label>
 
                 <input
                     type="number"
@@ -107,7 +107,7 @@ function BillForm({
 
             <div className="mb-3">
 
-                <label>Payment Status</label>
+                <label>Payment Status <span className="text-danger ms-1">*</span></label>
 
                 <select
                     className="form-control"

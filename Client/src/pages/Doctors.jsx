@@ -145,13 +145,13 @@ function Doctors() {
 
                     <tr>
 
-                        <th>Name</th>
+                        <th>Name <span className="text-danger ms-1">*</span> </th> 
 
-                        <th>Department</th>
+                        <th>Department <span className="text-danger ms-1">*</span> </th>
 
-                        <th>Specialization</th>
+                        <th>Specialization <span className="text-danger ms-1">*</span> </th>
 
-                        <th>Phone</th>
+                        <th>Phone <span className="text-danger ms-1">*</span> </th>
 
                         <th>Fee</th>
 

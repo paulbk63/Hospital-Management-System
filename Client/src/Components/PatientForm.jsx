@@ -16,13 +16,13 @@ function PatientForm({
 
             <h4 className="mb-3">
 
-                Personal Information
+                Personal Information <span className="text-danger ms-1">*</span>
 
             </h4>
 
             <input
                 className="form-control mb-3"
-                placeholder="Patient Name"
+                placeholder="Patient Name" 
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
@@ -79,7 +79,7 @@ function PatientForm({
 
             <h4 className="mt-4 mb-3">
 
-                Contact
+                Contact <span className="text-danger ms-1">*</span>
 
             </h4>
 
@@ -104,6 +104,8 @@ function PatientForm({
             <h4 className="mt-4 mb-3">
 
                 Identification
+
+                <span className="text-danger ms-1">*</span>
 
             </h4>
 

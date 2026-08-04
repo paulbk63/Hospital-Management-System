@@ -181,6 +181,8 @@ function MedicineForm({ isEdit = false }) {
 
                             Medicine Name
 
+                            <span className="text-danger ms-1">*</span>
+
                         </label>
 
                         <input
@@ -203,6 +205,8 @@ function MedicineForm({ isEdit = false }) {
                         <label className="form-label">
 
                             Category
+
+                            <span className="text-danger ms-1">*</span>
 
                         </label>
 
@@ -268,6 +272,8 @@ function MedicineForm({ isEdit = false }) {
 
                             Price
 
+                            <span className="text-danger ms-1">*</span>
+
                         </label>
 
                         <input
@@ -319,6 +325,8 @@ function MedicineForm({ isEdit = false }) {
                         <label className="form-label">
 
                             Expiry Date
+
+                            <span className="text-danger ms-1">*</span>
 
                         </label>
 

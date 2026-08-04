@@ -14,50 +14,58 @@ function Login() {
     const handleSubmit = async (e) => {
 
         e.preventDefault();
+
         setLoading(true);
 
         try {
 
             const response = await api.post(
+
                 "/users/login",
+
                 {
+
                     email,
+
                     password
+
                 }
+
             );
 
-            console.log(response.data);
-
             localStorage.setItem(
+
                 "token",
+
                 response.data.token
+
             );
 
             toast.success("Login Successful");
 
             navigate("/dashboard");
 
-        } catch (error) {
+        }
 
+        catch (error) {
 
-            console.log(error);
-
-            console.log(error.response);
-
-            console.log(error.response?.data);
+            console.error(error);
 
             toast.error(
-                error.response?.data?.message || "Login Failed"
+
+                error.response?.data?.message ||
+
+                "Login Failed"
+
             );
-
-
-
-            // alert(
-            //     error.response?.data?.message || "Login Failed"
-            // );
 
         }
 
+        finally {
+
+            setLoading(false);
+
+        }
 
     };
 
@@ -88,7 +96,7 @@ function Login() {
 
                             <div className="text-center mb-4">
 
-                                <div  className="mb-3" style={{ fontSize: "70px" }}>
+                                <div className="mb-3" style={{ fontSize: "70px" }}>
                                     🏥
                                 </div>
 
@@ -104,69 +112,85 @@ function Login() {
 
                                 </p>
 
+                            </div>
+
+
+
+                            <form onSubmit={handleSubmit}>
+
+                                <div className="mb-3">
+
+                                    <label>Email</label>
+                                    <span className="text-danger ms-1">*</span>
+
+                                    <input
+                                        type="email"
+                                        className="form-control form-control-lg"
+                                        placeholder="Enter Email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        required
+                                    />
+
                                 </div>
 
+                                <div className="mb-3">
+
+                                    <label>Password</label>
+                                    <span className="text-danger ms-1">*</span>
+
+                                    <input
+                                        type="password"
+                                        className="form-control form-control-lg"
+                                        placeholder="Enter Password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        required
+                                    />
+
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    className="btn btn-primary btn-lg w-100"
+                                    disabled={loading}
+                                >
+
+                                    {loading ? (
+
+                                        <>
+                                            <span
+                                                className="spinner-border spinner-border-sm me-2"
+                                            ></span>
+
+                                            Logging in...
+
+                                        </>
+
+                                    ) : (
+
+                                        <>
+                                            <i className="bi bi-box-arrow-in-right me-2"></i>
+
+                                            Login
+
+                                        </>
+
+                                    )}
+
+                                </button>
+
+                            </form>
+
+                            <hr />
+
+                            <p className="text-center text-muted mb-0">
+
+                                © 2026 Hospital Management System
+
+                            </p>
 
 
-                                <form onSubmit={handleSubmit}>
-
-                                    <div className="mb-3">
-
-                                        <label>Email</label>
-
-                                        <input
-                                            type="email"
-                                            className="form-control form-control-lg"
-                                            placeholder="Enter Email"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                            required
-                                        />
-
-                                    </div>
-
-                                    <div className="mb-3">
-
-                                        <label>Password</label>
-
-                                        <input
-                                            type="password"
-                                            className="form-control form-control-lg"
-                                            placeholder="Enter Password"
-                                            value={password}
-                                            onChange={(e) => setPassword(e.target.value)}
-                                            required
-                                        />
-
-                                    </div>
-
-                                    <button
-                                        type="submit"
-
-                                        className="btn btn-primary btn-lg w-100"
-                                    
-                                        disabled={loading}
-                                    >
-
-                                        {loading ? "Logging in..." : "Login"}
-
-
-                                         <i className="bi bi-box-arrow-in-right me-2"></i>
-
-                                        Login
-                                    </button>
-
-                                </form>
-
-                                <hr />
-
-                                <p className="text-center text-muted mb-0">
-
-                                    © 2026 Hospital Management System
-
-                                </p>
-
-            
                         </div>
 
                     </div>
