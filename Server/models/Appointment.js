@@ -1,4 +1,6 @@
 const mongoose = require("mongoose");
+const User = require("../models/User");
+const bcrypt = require("bcrypt");
 
 const appointmentSchema = new mongoose.Schema(
 
@@ -80,3 +82,5 @@ module.exports = mongoose.model(
     "Appointment",
     appointmentSchema
 );
+
+
