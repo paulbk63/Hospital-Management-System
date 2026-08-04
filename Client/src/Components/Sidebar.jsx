@@ -52,6 +52,22 @@ function Sidebar() {
                     </Link>
                 </li>
 
+
+                <li className="nav-item">
+
+                    <Link
+                        className="nav-link"
+                        to="/bills"
+                    >
+
+                        <i className="bi bi-receipt me-2"></i>
+
+                        Billing
+
+                    </Link>
+
+                </li>
+
                 <li className="nav-item mt-5">
 
                     <button

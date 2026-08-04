@@ -16,6 +16,10 @@ import EditDoctor from "./pages/EditDoctor";
 import AddAppointment from "./pages/AddAppointment";
 import EditAppointment from "./pages/EditAppointment";
 import Home from "./pages/Home";
+import Bills from "./pages/Bills";
+import AddBill from "./pages/AddBill";
+import EditBill from "./pages/EditBill";
+
 
 function App() {
   return (
@@ -104,6 +108,34 @@ function App() {
           element={
             <ProtectedRoute>
               <AddPatient />
+            </ProtectedRoute>
+          }
+        />
+
+
+        <Route
+          path="/bills"
+          element={
+            <ProtectedRoute>
+              <Bills />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/bills/add"
+          element={
+            <ProtectedRoute>
+              <AddBill />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/bills/edit/:id"
+          element={
+            <ProtectedRoute>
+              <EditBill />
             </ProtectedRoute>
           }
         />
