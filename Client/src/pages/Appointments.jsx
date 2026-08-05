@@ -99,6 +99,7 @@ function Appointments() {
                         <input
                             type="text"
                             className="hms-search-input form-control"
+                            aria-label="Search appointments"
                             placeholder="Search by Patient, Doctor or Status..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}

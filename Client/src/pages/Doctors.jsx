@@ -91,6 +91,7 @@ function Doctors() {
                         <i className="bi bi-search hms-search-icon"></i>
                         <input
                             className="hms-search-input form-control"
+                            aria-label="Search doctors"
                             placeholder="Search Doctor..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}

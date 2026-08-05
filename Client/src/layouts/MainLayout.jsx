@@ -11,6 +11,10 @@ function MainLayout({ children }) {
 
         <div className="d-flex">
 
+            <a className="hms-skip-link" href="#main-content">
+                Skip to main content
+            </a>
+
             <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
 
             {isSidebarOpen && (
@@ -26,11 +30,11 @@ function MainLayout({ children }) {
 
                 <Navbar onMenuToggle={() => setIsSidebarOpen((open) => !open)} />
 
-                <div className="hms-content-body">
+                <main id="main-content" className="hms-content-body" tabIndex="-1">
 
                     {children}
 
-                </div>
+                </main>
 
             </div>
 

@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
+import ThemeToggle from "../components/ThemeToggle";
 
 function Home() {
     return (
         <div className="hms-home-hero">
+            <ThemeToggle floating />
             <div className="hms-home-content row justify-content-center align-items-center">
                 <div className="col-md-8">
                     <div className="hms-home-card shadow-lg border-0">

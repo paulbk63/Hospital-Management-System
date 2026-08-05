@@ -4,7 +4,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
 
     return (
 
-        <div className={`hms-sidebar ${isOpen ? "is-open" : ""}`}>
+        <aside className={`hms-sidebar ${isOpen ? "is-open" : ""}`} aria-label="Primary navigation">
 
             {/* Brand */}
             <div className="hms-sidebar-brand">
@@ -20,7 +20,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
             </div>
 
             {/* Navigation */}
-            <div className="hms-sidebar-nav">
+            <nav className="hms-sidebar-nav" aria-label="Hospital management">
 
                 <div className="hms-sidebar-label">Main Menu</div>
 
@@ -31,7 +31,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
                         `hms-nav-link ${isActive ? "active" : ""}`
                     }
                 >
-                    <i className="bi bi-speedometer2"></i>
+                    <i className="bi bi-speedometer2" aria-hidden="true"></i>
                     Dashboard
                 </NavLink>
 
@@ -42,7 +42,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
                         `hms-nav-link ${isActive ? "active" : ""}`
                     }
                 >
-                    <i className="bi bi-people-fill"></i>
+                    <i className="bi bi-people-fill" aria-hidden="true"></i>
                     Patients
                 </NavLink>
 
@@ -53,7 +53,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
                         `hms-nav-link ${isActive ? "active" : ""}`
                     }
                 >
-                    <i className="bi bi-heart-pulse-fill"></i>
+                    <i className="bi bi-heart-pulse-fill" aria-hidden="true"></i>
                     Doctors
                 </NavLink>
 
@@ -64,7 +64,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
                         `hms-nav-link ${isActive ? "active" : ""}`
                     }
                 >
-                    <i className="bi bi-calendar-check-fill"></i>
+                    <i className="bi bi-calendar-check-fill" aria-hidden="true"></i>
                     Appointments
                 </NavLink>
 
@@ -77,7 +77,7 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
                         `hms-nav-link ${isActive ? "active" : ""}`
                     }
                 >
-                    <i className="bi bi-receipt"></i>
+                    <i className="bi bi-receipt" aria-hidden="true"></i>
                     Billing
                 </NavLink>
 
@@ -88,13 +88,13 @@ function Sidebar({ isOpen = false, onClose = () => {} }) {
                         `hms-nav-link ${isActive ? "active" : ""}`
                     }
                 >
-                    <i className="bi bi-capsule"></i>
+                    <i className="bi bi-capsule" aria-hidden="true"></i>
                     Medicines
                 </NavLink>
 
-            </div>
+            </nav>
 
-        </div>
+        </aside>
 
     );
 

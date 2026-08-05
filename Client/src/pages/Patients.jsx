@@ -96,6 +96,7 @@ function Patients() {
                         <input
                             type="text"
                             className="hms-search-input form-control"
+                            aria-label="Search patients"
                             placeholder="Search patient..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}

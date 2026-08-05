@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 function Navbar({ onMenuToggle = () => {} }) {
 
@@ -31,7 +32,7 @@ function Navbar({ onMenuToggle = () => {} }) {
 
     return (
 
-        <div className="hms-topbar">
+        <header className="hms-topbar">
 
             <div className="d-flex align-items-center gap-12">
                 <button
@@ -50,9 +51,10 @@ function Navbar({ onMenuToggle = () => {} }) {
 
             <div className="hms-topbar-right">
                 <span className="hms-date-display">
-                    <i className="bi bi-calendar3 me-1"></i>
+                    <i className="bi bi-calendar3 me-1" aria-hidden="true"></i>
                     {today}
                 </span>
+                <ThemeToggle />
                 <span className="hms-user-summary">
                     <span className="hms-topbar-avatar">
                         <i className="bi bi-person-fill"></i>
@@ -72,7 +74,7 @@ function Navbar({ onMenuToggle = () => {} }) {
                 </button>
             </div>
 
-        </div>
+        </header>
 
     );
 

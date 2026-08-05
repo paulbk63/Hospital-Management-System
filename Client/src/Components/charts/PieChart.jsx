@@ -6,6 +6,7 @@ import {
 } from "chart.js";
 
 import { Pie } from "react-chartjs-2";
+import { useTheme } from "../../context/useTheme";
 
 ChartJS.register(
     ArcElement,
@@ -14,6 +15,8 @@ ChartJS.register(
 );
 
 function PieChart({ paid, pending }) {
+    const { theme } = useTheme();
+    const textColor = theme === "dark" ? "#e5e7eb" : "#334155";
 
     const data = {
 
@@ -39,9 +42,9 @@ function PieChart({ paid, pending }) {
 
                 backgroundColor: [
 
-                    "#198754",
+                    theme === "dark" ? "#6ee7b7" : "#198754",
 
-                    "#ffc107"
+                    theme === "dark" ? "#fcd34d" : "#ffc107"
 
                 ]
 
@@ -51,10 +54,19 @@ function PieChart({ paid, pending }) {
 
     };
 
+    const options = {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: textColor }
+            }
+        }
+    };
+
     return (
-
-        <Pie data={data} />
-
+        <div role="img" tabIndex="0" aria-label={`Bill payment chart showing ${paid} paid bills and ${pending} pending bills.`}>
+            <Pie data={data} options={options} />
+        </div>
     );
 
 }

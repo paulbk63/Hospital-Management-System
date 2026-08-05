@@ -93,6 +93,7 @@ function Bills() {
                         <i className="bi bi-search hms-search-icon"></i>
                         <input
                             className="hms-search-input form-control"
+                            aria-label="Search bills"
                             placeholder="Search Bill..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}

@@ -80,6 +80,7 @@ function Medicines() {
                         <input
                             type="text"
                             className="hms-search-input form-control"
+                            aria-label="Search medicines"
                             placeholder="Search Medicine"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}

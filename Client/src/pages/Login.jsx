@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { toast } from "react-toastify";
+import ThemeToggle from "../components/ThemeToggle";
 
 function Login() {
     const navigate = useNavigate();
@@ -33,6 +34,7 @@ function Login() {
 
     return (
         <div className="hms-login-page">
+            <ThemeToggle floating />
             <div className="hms-login-content row justify-content-center align-items-center">
                 <div className="col-lg-4 col-md-6">
                     <div className="hms-login-card shadow-lg border-0">
@@ -48,9 +50,11 @@ function Login() {
 
                             <form className="hms-form" onSubmit={handleSubmit}>
                                 <div className="mb-3">
-                                    <label className="hms-form-label">Email</label>
-                                    <span className="text-danger ms-1">*</span>
+                                    <label className="hms-form-label" htmlFor="login-email">
+                                        Email <span className="required" aria-hidden="true">*</span>
+                                    </label>
                                     <input
+                                        id="login-email"
                                         type="email"
                                         className="form-control form-control-lg"
                                         placeholder="Enter Email"
@@ -61,9 +65,11 @@ function Login() {
                                 </div>
 
                                 <div className="mb-3">
-                                    <label className="hms-form-label">Password</label>
-                                    <span className="text-danger ms-1">*</span>
+                                    <label className="hms-form-label" htmlFor="login-password">
+                                        Password <span className="required" aria-hidden="true">*</span>
+                                    </label>
                                     <input
+                                        id="login-password"
                                         type="password"
                                         className="form-control form-control-lg"
                                         placeholder="Enter Password"
