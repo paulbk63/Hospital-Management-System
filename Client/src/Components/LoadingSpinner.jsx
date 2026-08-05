@@ -2,11 +2,11 @@ function LoadingSpinner() {
 
     return (
 
-        <div className="text-center mt-5">
+        <div className="hms-loading">
 
-            <div className="spinner-border text-primary">
+            <div className="hms-loading-spinner"></div>
 
-            </div>
+            <p>Loading data...</p>
 
         </div>
 

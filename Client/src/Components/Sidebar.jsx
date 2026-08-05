@@ -15,215 +15,113 @@ function Sidebar() {
 
     return (
 
-        <div
-            className="bg-dark text-white p-3"
-            style={{
+        <div className="hms-sidebar">
 
-                width: "260px",
+            {/* Brand */}
+            <div className="hms-sidebar-brand">
+                <div className="d-flex align-items-center">
+                    <div className="hms-sidebar-brand-icon">
+                        <i className="bi bi-heart-pulse-fill"></i>
+                    </div>
+                    <div>
+                        <h5>HealthPlus</h5>
+                        <small>Hospital Management</small>
+                    </div>
+                </div>
+            </div>
 
-                minHeight: "100vh",
+            {/* Navigation */}
+            <div className="hms-sidebar-nav">
 
-                position: "sticky",
+                <div className="hms-sidebar-label">Main Menu</div>
 
-                top: 0
+                <NavLink
+                    to="/dashboard"
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-speedometer2"></i>
+                    Dashboard
+                </NavLink>
 
-            }}
-        >
+                <NavLink
+                    to="/patients"
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-people-fill"></i>
+                    Patients
+                </NavLink>
 
-            <div className="text-center mb-4">
+                <NavLink
+                    to="/doctors"
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-heart-pulse-fill"></i>
+                    Doctors
+                </NavLink>
 
-                <h2 className="fw-bold text-info">
+                <NavLink
+                    to="/appointments"
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-calendar-check-fill"></i>
+                    Appointments
+                </NavLink>
 
-                    🏥 HealthPlus
+                <div className="hms-sidebar-label">Finance & Inventory</div>
 
-                </h2>
+                <NavLink
+                    to="/bills"
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-receipt"></i>
+                    Billing
+                </NavLink>
 
-                <small className="text-light">
-
-                    Hospital Management System
-
-                </small>
-
-                <hr className="border-light" />
+                <NavLink
+                    to="/medicines"
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-capsule"></i>
+                    Medicines
+                </NavLink>
 
             </div>
 
-            <ul className="nav flex-column">
+            {/* Footer — User & Logout */}
+            <div className="hms-sidebar-footer">
 
-                <li className="nav-item">
-                    <NavLink
-
-                        to="/dashboard"
-
-                        className={({ isActive }) =>
-
-                            `nav-link rounded mb-2 px-3 py-2 ${isActive
-                                ? "bg-primary text-white"
-                                : "text-light"
-                            }`
-
-                        }
-
-                    >
-
-                        <i className="bi bi-speedometer2 me-2"></i>
-
-                        Dashboard
-
-                    </NavLink>
-                </li>
-
-                <li className="nav-item">
-                    <NavLink
-
-                        to="/patients"
-
-                        className={({ isActive }) =>
-
-                            `nav-link rounded mb-2 px-3 py-2 ${isActive
-                                ? "bg-primary text-white"
-                                : "text-light"
-                            }`
-
-                        }
-
-                    >
-
-                        <i className="bi bi-people-fill me-2"></i>
-
-                        Patients
-
-                    </NavLink>
-                </li>
-
-                <li className="nav-item">
-
-                    <NavLink
-
-                        to="/doctors"
-
-                        className={({ isActive }) =>
-
-                            `nav-link rounded mb-2 px-3 py-2 ${isActive
-                                ? "bg-primary text-white"
-                                : "text-light"
-                            }`
-
-                        }
-
-                    >
-
-                        <i className="bi bi-heart-pulse-fill me-2"></i>
-
-                        Doctors
-
-                    </NavLink>
-                </li>
-
-                <li className="nav-item">
-
-
-                    <NavLink
-
-                        to="/appointments"
-
-                        className={({ isActive }) =>
-
-                            `nav-link rounded mb-2 px-3 py-2 ${isActive
-                                ? "bg-primary text-white"
-                                : "text-light"
-                            }`
-
-                        }
-
-                    >
-
-                        <i className="bi bi-calendar-check-fill me-2"></i>
-
-                        Appointments
-
-                    </NavLink>
-
-                </li>
-
-
-                <li className="nav-item">
-
-                    <NavLink
-
-                        to="/bills"
-
-                        className={({ isActive }) =>
-
-                            `nav-link rounded mb-2 px-3 py-2 ${isActive
-                                ? "bg-primary text-white"
-                                : "text-light"
-                            }`
-
-                        }
-
-                    >
-
-                        <i className="bi bi-receipt me-2"></i>
-
-                        Billing
-
-                    </NavLink>
-
-                </li>
-
-                <li className="nav-item">
-                    <NavLink
-                        to="/medicines"
-                        className="nav-link"
-                    >
-                        <i className="bi bi-capsule me-2"></i>
-                        Medicines
-                    </NavLink>
-                </li>
-
-                <div className="mt-5 text-center">
-
-                    <hr className="border-secondary" />
-
-                    <i
-                        className="bi bi-person-circle"
-                        style={{ fontSize: "45px" }}
-                    ></i>
-
-                    <h6 className="mt-2">
-
-                        Administrator
-
-                    </h6>
-
-                    <small className="text-secondary">
-
-                        Hospital Staff
-
-                    </small>
-
+                <div className="hms-sidebar-user">
+                    <div className="hms-sidebar-avatar">
+                        <i className="bi bi-person-fill"></i>
+                    </div>
+                    <div className="hms-sidebar-user-info">
+                        <h6>Administrator</h6>
+                        <small>Hospital Staff</small>
+                    </div>
                 </div>
 
-                <li className="nav-item mt-5">
+                <button
+                    className="hms-btn-outline w-100"
+                    onClick={logout}
+                    style={{ justifyContent: "center" }}
+                >
+                    <i className="bi bi-box-arrow-right"></i>
+                    Logout
+                </button>
 
-                    <button
-
-                        className="btn btn-outline-danger w-100"
-
-                        onClick={logout}
-
-                    >
-
-                        <i className="bi bi-box-arrow-right me-2"></i>
-
-                        Logout
-
-                    </button>
-
-                </li>
-
-            </ul>
+            </div>
 
         </div>
 

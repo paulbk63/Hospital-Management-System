@@ -9,11 +9,11 @@ function MainLayout({ children }) {
 
             <Sidebar />
 
-            <div className="flex-grow-1">
+            <div className="hms-content">
 
                 <Navbar />
 
-                <div className="p-4">
+                <div className="hms-content-body">
 
                     {children}
 

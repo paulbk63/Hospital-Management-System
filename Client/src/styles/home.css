@@ -1,9 +1,49 @@
+/* ===== Home / Landing Page Styles ===== */
+
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .feature-card {
-    transition: 0.3s;
-    cursor: pointer;
+  transition: all 0.25s ease;
+  cursor: pointer;
 }
 
 .feature-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Why Choose section list */
+.hms-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hms-checklist li {
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.hms-checklist li:hover {
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+
+.hms-checklist li i {
+  color: #3b82f6;
+  font-size: 16px;
+  flex-shrink: 0;
 }

@@ -3,10 +3,9 @@ import api from "../services/api";
 import MainLayout from "../layouts/MainLayout";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-
+import LoadingSpinner from "../components/LoadingSpinner";
 
 function Doctors() {
-
     const [doctors, setDoctors] = useState([]);
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
@@ -14,17 +13,12 @@ function Doctors() {
     const navigate = useNavigate();
 
     useEffect(() => {
-
         fetchDoctors();
-
     }, []);
 
     const fetchDoctors = async () => {
-
         try {
-
             const token = localStorage.getItem("token");
-
             const response = await api.get(
                 "/doctors/gety",
                 {
@@ -33,60 +27,35 @@ function Doctors() {
                     }
                 }
             );
-
             setDoctors(response.data.data);
-
-        }
-
-        catch (error) {
-
+        } catch (error) {
             console.error(error);
-
-        }
-
-        finally {
-
+        } finally {
             setLoading(false);
-
         }
-
     };
 
     const deleteDoctor = async (id) => {
-
         if (!window.confirm("Delete this doctor?")) return;
 
         try {
-
             const token = localStorage.getItem("token");
-
             await api.delete(
-
                 `/doctors/${id}`,
-
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 }
-
             );
-
             toast.success("Doctor deleted successfully");
-
             fetchDoctors();
-
-        }
-
-        catch (error) {
-
+        } catch (error) {
             toast.error(
                 error.response?.data?.message ||
                 "Delete Failed"
             );
-
         }
-
     };
 
     const filteredDoctors = doctors.filter((doctor) =>
@@ -94,123 +63,90 @@ function Doctors() {
     );
 
     if (loading) {
-
         return (
-
             <MainLayout>
-
-                <h3>Loading Doctors...</h3>
-
+                <LoadingSpinner />
             </MainLayout>
-
         );
-
     }
 
     return (
-
         <MainLayout>
-
-            <div className="d-flex justify-content-between mb-3">
-
-                <h2>Doctors</h2>
-
+            <div className="hms-page-header">
+                <div className="d-flex align-items-center">
+                    <i className="bi bi-heart-pulse fs-3 me-2 text-primary"></i>
+                    <h2 className="mb-0">Doctors</h2>
+                </div>
                 <button
-                    className="btn btn-success"
+                    className="btn hms-btn-primary"
                     onClick={() => navigate("/doctors/add")}
                 >
                     Add Doctor
                 </button>
-
             </div>
 
-            <div className="row mb-3">
-
+            <div className="row mb-4">
                 <div className="col-md-5">
-
-                    <input
-                        className="form-control"
-                        placeholder="Search Doctor..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
-
+                    <div className="hms-search-wrapper">
+                        <i className="bi bi-search hms-search-icon"></i>
+                        <input
+                            className="hms-search-input form-control"
+                            placeholder="Search Doctor..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                    </div>
                 </div>
-
             </div>
 
-            <table className="table table-bordered table-hover">
-
-                <thead className="table-dark">
-
-                    <tr>
-
-                        <th>Name <span className="text-danger ms-1">*</span> </th> 
-
-                        <th>Department <span className="text-danger ms-1">*</span> </th>
-
-                        <th>Specialization <span className="text-danger ms-1">*</span> </th>
-
-                        <th>Phone <span className="text-danger ms-1">*</span> </th>
-
-                        <th>Fee</th>
-
-                        <th>Actions</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {filteredDoctors.map((doctor) => (
-
-                        <tr key={doctor._id}>
-
-                            <td>{doctor.name}</td>
-
-                            <td>{doctor.department}</td>
-
-                            <td>{doctor.specialization}</td>
-
-                            <td>{doctor.phone}</td>
-
-                            <td>₹ {doctor.consultationFee}</td>
-
-                            <td>
-
-                                <button
-                                    className="btn btn-warning btn-sm me-2"
-                                    onClick={() =>
-                                        navigate(`/doctors/edit/${doctor._id}`)
-                                    }
-                                >
-                                    Edit
-                                </button>
-
-                                <button
-                                    className="btn btn-danger btn-sm"
-                                    onClick={() =>
-                                        deleteDoctor(doctor._id)
-                                    }
-                                >
-                                    Delete
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-                    ))}
-
-                </tbody>
-
-            </table>
-
+            {filteredDoctors.length === 0 ? (
+                <div className="hms-empty-state">
+                    <i className="bi bi-inbox text-muted fs-1 mb-3"></i>
+                    <p>No Doctors Found</p>
+                </div>
+            ) : (
+                <div className="hms-table-container">
+                    <table className="hms-table table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Specialization</th>
+                                <th>Phone</th>
+                                <th>Fee</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {filteredDoctors.map((doctor) => (
+                                <tr key={doctor._id}>
+                                    <td>{doctor.name}</td>
+                                    <td>{doctor.department}</td>
+                                    <td>{doctor.specialization}</td>
+                                    <td>{doctor.phone}</td>
+                                    <td>₹ {doctor.consultationFee}</td>
+                                    <td>
+                                        <button
+                                            className="hms-action-btn edit me-2"
+                                            onClick={() => navigate(`/doctors/edit/${doctor._id}`)}
+                                        >
+                                            <i className="bi bi-pencil-square"></i>
+                                        </button>
+                                        <button
+                                            className="hms-action-btn delete"
+                                            onClick={() => deleteDoctor(doctor._id)}
+                                        >
+                                            <i className="bi bi-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
         </MainLayout>
-
     );
-
 }
 
 export default Doctors;

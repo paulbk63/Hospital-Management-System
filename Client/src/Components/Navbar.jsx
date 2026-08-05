@@ -1,25 +1,30 @@
 function Navbar() {
 
+    const today = new Date().toLocaleDateString('en-IN', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+
     return (
 
-        <div
-            className="bg-white shadow-sm p-3 d-flex justify-content-between align-items-center"
-        >
+        <div className="hms-topbar">
 
-            <h4 className="mb-0">
-
+            <h4>
+                <i className="bi bi-building me-2" style={{ color: 'var(--hms-primary-light)' }}></i>
                 Hospital Management System
-
             </h4>
 
-            <div>
-
-                <strong>
-
+            <div className="hms-topbar-right">
+                <span>
+                    <i className="bi bi-calendar3 me-1"></i>
+                    {today}
+                </span>
+                <span>
+                    <i className="bi bi-person-circle me-1"></i>
                     Welcome, Admin
-
-                </strong>
-
+                </span>
             </div>
 
         </div>
