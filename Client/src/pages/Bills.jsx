@@ -136,18 +136,27 @@ function Bills() {
                                     <td>
                                         <button
                                             className="hms-action-btn edit me-2"
+                                            type="button"
+                                            aria-label="Edit bill"
+                                            title="Edit bill"
                                             onClick={() => navigate(`/bills/edit/${bill._id}`)}
                                         >
                                             <i className="bi bi-pencil-square"></i>
                                         </button>
                                         <button
                                             className="hms-action-btn delete me-2"
+                                            type="button"
+                                            aria-label="Delete bill"
+                                            title="Delete bill"
                                             onClick={() => deleteBill(bill._id)}
                                         >
                                             <i className="bi bi-trash"></i>
                                         </button>
                                         <button
                                             className="hms-action-btn pdf"
+                                            type="button"
+                                            aria-label="Download bill PDF"
+                                            title="Download bill PDF"
                                             onClick={() => generateInvoice(bill)}
                                         >
                                             <i className="bi bi-file-earmark-pdf"></i>

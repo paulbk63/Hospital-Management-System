@@ -43,8 +43,8 @@ function Dashboard() {
         <MainLayout>
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <div className="hms-page-header">
-                    <h2 className="fw-bold">Hospital Dashboard</h2>
-                    <p className="hms-page-subtitle">Welcome to the Hospital Management System</p>
+                    <h2 className="fw-bold">Welcome to LifeinX Care</h2>
+                    <p className="hms-page-subtitle">Hospital Dashboard · Your daily operations overview</p>
                 </div>
             </div>
 
@@ -55,8 +55,8 @@ function Dashboard() {
                             <i className="bi bi-people-fill"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Total Patients</h5>
-                            <h1>{stats.patients}</h1>
+                            <p>Total Patients</p>
+                            <h3>{stats.patients}</h3>
                         </div>
                     </div>
                 </div>
@@ -67,8 +67,8 @@ function Dashboard() {
                             <i className="bi bi-heart-pulse-fill"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Total Doctors</h5>
-                            <h1>{stats.doctors}</h1>
+                            <p>Total Doctors</p>
+                            <h3>{stats.doctors}</h3>
                         </div>
                     </div>
                 </div>
@@ -79,8 +79,8 @@ function Dashboard() {
                             <i className="bi bi-calendar-check-fill"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Appointments</h5>
-                            <h1>{stats.appointments}</h1>
+                            <p>Appointments</p>
+                            <h3>{stats.appointments}</h3>
                         </div>
                     </div>
                 </div>
@@ -91,8 +91,8 @@ function Dashboard() {
                             <i className="bi bi-person-badge-fill"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Total Users</h5>
-                            <h1>{stats.users}</h1>
+                            <p>Total Users</p>
+                            <h3>{stats.users}</h3>
                         </div>
                     </div>
                 </div>
@@ -105,8 +105,8 @@ function Dashboard() {
                             <i className="bi bi-capsule-pill"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Medicines</h5>
-                            <h1>{stats.medicines}</h1>
+                            <p>Medicines</p>
+                            <h3>{stats.medicines}</h3>
                         </div>
                     </div>
                 </div>
@@ -117,8 +117,8 @@ function Dashboard() {
                             <i className="bi bi-exclamation-triangle-fill"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Low Stock</h5>
-                            <h1>{stats.lowStockMedicines}</h1>
+                            <p>Low Stock</p>
+                            <h3>{stats.lowStockMedicines}</h3>
                         </div>
                     </div>
                 </div>
@@ -129,8 +129,8 @@ function Dashboard() {
                             <i className="bi bi-cash-coin"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Paid Bills</h5>
-                            <h1>{stats.paidBills}</h1>
+                            <p>Paid Bills</p>
+                            <h3>{stats.paidBills}</h3>
                         </div>
                     </div>
                 </div>
@@ -141,8 +141,8 @@ function Dashboard() {
                             <i className="bi bi-hourglass-split"></i>
                         </div>
                         <div className="hms-stat-info">
-                            <h5>Pending Bills</h5>
-                            <h1>{stats.pendingBills}</h1>
+                            <p>Pending Bills</p>
+                            <h3>{stats.pendingBills}</h3>
                         </div>
                     </div>
                 </div>

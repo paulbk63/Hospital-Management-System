@@ -50,10 +50,10 @@ function AddDoctor() {
     return (
         <MainLayout>
             <div className="hms-page-header d-flex justify-content-between align-items-center mb-4">
-                <h3 className="m-0">
+                <h2 className="m-0">
                     <i className="bi bi-plus-square-fill me-2"></i> 
                     Add Doctor
-                </h3>
+                </h2>
                 <Link to="/doctors" className="hms-btn-outline">
                     <i className="bi bi-arrow-left"></i> Back
                 </Link>

@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 function Home() {
     return (
         <div className="hms-home-hero">
-            <div className="row justify-content-center align-items-center" style={{ minHeight: "100vh" }}>
+            <div className="hms-home-content row justify-content-center align-items-center">
                 <div className="col-md-8">
                     <div className="hms-home-card shadow-lg border-0">
                         <div className="card-body text-center p-5">
                             <h1 className="display-4 mb-3">🏥</h1>
-                            <h1 className="display-4 fw-bold">MediPulse HMS</h1>
+                            <h1 className="display-4 fw-bold">LifeinX Care</h1>
                             <p className="lead text-muted">Modern Healthcare Management System</p>
                             <p className="lead text-muted">
                                 Manage Patients, Doctors, Appointments,
@@ -62,7 +62,7 @@ function Home() {
 
                             <hr className="my-5" />
 
-                            <h3 className="mb-4">Why Choose MediPulse HMS?</h3>
+                            <h3 className="mb-4">Why Choose LifeinX Care?</h3>
                             <div className="row">
                                 <div className="col-md-6">
                                     <ul className="list-group list-group-flush">
@@ -87,7 +87,7 @@ function Home() {
             <hr className="m-0" />
             <div className="py-3 bg-light">
                 <p className="text-center text-muted mb-0">
-                    © 2026 MediPulse HMS
+                    © 2026 LifeinX Care
                 </p>
             </div>
         </div>

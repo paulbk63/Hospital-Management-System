@@ -7,7 +7,7 @@ export const generateInvoice = (bill) => {
 
     doc.setFontSize(20);
 
-    doc.text("MediPulse HMS", 70, 20);
+    doc.text("LifeinX Care", 70, 20);
 
     doc.setFontSize(14);
 
@@ -61,7 +61,7 @@ export const generateInvoice = (bill) => {
 
     doc.text(
 
-        "Thank you for choosing MediPulse HMS",
+        "Thank you for choosing LifeinX Care",
 
         14,
 

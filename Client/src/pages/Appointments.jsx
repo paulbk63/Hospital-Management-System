@@ -144,12 +144,18 @@ function Appointments() {
                                     <td>
                                         <button
                                             className="hms-action-btn edit me-2"
+                                            type="button"
+                                            aria-label="Edit appointment"
+                                            title="Edit appointment"
                                             onClick={() => navigate(`/appointments/edit/${appointment._id}`)}
                                         >
                                             <i className="bi bi-pencil-square"></i>
                                         </button>
                                         <button
                                             className="hms-action-btn delete"
+                                            type="button"
+                                            aria-label="Delete appointment"
+                                            title="Delete appointment"
                                             onClick={() => deleteAppointment(appointment._id)}
                                         >
                                             <i className="bi bi-trash"></i>

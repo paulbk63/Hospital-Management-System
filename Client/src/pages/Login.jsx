@@ -20,6 +20,7 @@ function Login() {
             });
 
             localStorage.setItem("token", response.data.token);
+            localStorage.setItem("user", JSON.stringify(response.data.user));
             toast.success("Login Successful");
             navigate("/dashboard");
         } catch (error) {
@@ -32,7 +33,7 @@ function Login() {
 
     return (
         <div className="hms-login-page">
-            <div className="row justify-content-center align-items-center" style={{ minHeight: "100vh" }}>
+            <div className="hms-login-content row justify-content-center align-items-center">
                 <div className="col-lg-4 col-md-6">
                     <div className="hms-login-card shadow-lg border-0">
                         <div className="card-body p-5">
@@ -41,7 +42,7 @@ function Login() {
                                 <div className="hms-login-logo mb-3">
                                     <i className="bi bi-heart-pulse-fill"></i>
                                 </div>
-                                <h2 className="fw-bold">Hospital Management System</h2>
+                                <h2 className="fw-bold">LifeinX Care</h2>
                                 <p className="text-muted">Secure Staff Login</p>
                             </div>
 
@@ -99,7 +100,7 @@ function Login() {
             </div>
             <hr />
                             <p className="text-center text-muted mb-0">
-                                © 2026 Hospital Management System
+                                © 2026 LifeinX Care
                             </p>
         </div>
         

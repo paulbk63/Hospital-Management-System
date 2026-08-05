@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import BillForm from "../components/BillForm";
 import api from "../services/api";
@@ -185,11 +185,18 @@ function EditBill() {
 
         <MainLayout>
 
-            <h2 className="mb-4">
+            <div className="hms-page-header">
+                <h2 className="m-0">
+                    <i className="bi bi-pencil-square me-2"></i>
+                    Edit Bill
+                </h2>
+                <Link to="/bills" className="hms-btn-outline">
+                    <i className="bi bi-arrow-left"></i> Back
+                </Link>
+            </div>
 
-                Edit Bill
-
-            </h2>
+            <div className="hms-card">
+                <div className="card-body">
 
             <BillForm
 
@@ -203,7 +210,9 @@ function EditBill() {
 
                 buttonText="Update Bill"
 
-            />
+                    />
+                </div>
+            </div>
 
         </MainLayout>
 

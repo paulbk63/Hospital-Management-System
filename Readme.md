@@ -1,8 +1,8 @@
-# 🏥 HealthPlus Hospital Management System
+# 🏥 LifeinX Care Hospital Management System
 
 ## 📖 Overview
 
-HealthPlus Hospital Management System is a full-stack MERN application developed to simplify hospital operations such as patient management, doctor management, appointment scheduling, billing, pharmacy inventory, and administrative tasks.
+LifeinX Care Hospital Management System is a full-stack MERN application developed to simplify hospital operations such as patient management, doctor management, appointment scheduling, billing, pharmacy inventory, and administrative tasks.
 
 The application provides secure authentication, real-time dashboard analytics, PDF bill generation, and inventory management through a modern web interface.
 
@@ -60,7 +60,7 @@ Hospital-Management-System/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/healthplus-hospital-management-system.git
+git clone https://github.com/yourusername/lifeinx-care-hospital-management-system.git
 ```
 
 ### Backend

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import api from "../services/api";
 import { toast } from "react-toastify";
@@ -135,12 +135,18 @@ function Medicines() {
                                     <td>
                                         <button
                                             className="hms-action-btn edit me-2"
+                                            type="button"
+                                            aria-label={`Edit ${medicine.name}`}
+                                            title="Edit medicine"
                                             onClick={() => navigate(`/medicines/edit/${medicine._id}`)}
                                         >
                                             <i className="bi bi-pencil-square"></i>
                                         </button>
                                         <button
                                             className="hms-action-btn delete"
+                                            type="button"
+                                            aria-label={`Delete ${medicine.name}`}
+                                            title="Delete medicine"
                                             onClick={() => deleteMedicine(medicine._id)}
                                         >
                                             <i className="bi bi-trash"></i>

@@ -128,12 +128,18 @@ function Doctors() {
                                     <td>
                                         <button
                                             className="hms-action-btn edit me-2"
+                                            type="button"
+                                            aria-label={`Edit ${doctor.name}`}
+                                            title="Edit doctor"
                                             onClick={() => navigate(`/doctors/edit/${doctor._id}`)}
                                         >
                                             <i className="bi bi-pencil-square"></i>
                                         </button>
                                         <button
                                             className="hms-action-btn delete"
+                                            type="button"
+                                            aria-label={`Delete ${doctor.name}`}
+                                            title="Delete doctor"
                                             onClick={() => deleteDoctor(doctor._id)}
                                         >
                                             <i className="bi bi-trash"></i>
