@@ -22,12 +22,9 @@ function Dashboard() {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const token = localStorage.getItem("token");
-                const response = await api.get("/dashboard/stats", {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                });
+                
+                const response = await api.get("/dashboard/stats"
+                );
                 setStats(response.data);
                 setRecentPatients(response.data.recentPatients);
                 setRecentAppointments(response.data.recentAppointments);

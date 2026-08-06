@@ -27,15 +27,10 @@ function AddAppointment() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const token = localStorage.getItem("token");
+            
             await api.post(
                 "/appointments/register",
-                formData,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                formData
             );
             toast.success("Appointment Added Successfully");
             navigate("/appointments");

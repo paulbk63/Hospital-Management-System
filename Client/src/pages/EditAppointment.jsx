@@ -33,21 +33,11 @@ function EditAppointment() {
 
         try {
 
-            const token = localStorage.getItem("token");
+            
 
             const response = await api.get(
 
-                `/appointments/gety/${id}`,
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
+                `/appointments/gety/${id}`
 
             );
 
@@ -94,23 +84,13 @@ function EditAppointment() {
 
         try {
 
-            const token = localStorage.getItem("token");
+            
 
             await api.put(
 
                 `/appointments/gety/${id}`,
 
                 formData,
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
 
             );
 

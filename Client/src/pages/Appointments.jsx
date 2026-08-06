@@ -4,29 +4,31 @@ import MainLayout from "../layouts/MainLayout";
 import api from "../services/api";
 import { toast } from "react-toastify";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Pagination from "../components/Pagination";
 
 function Appointments() {
     const navigate = useNavigate();
     const [appointments, setAppointments] = useState([]);
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
         fetchAppointments();
-    }, []);
+    }, [currentPage, search]);
 
     const fetchAppointments = async () => {
         try {
-            const token = localStorage.getItem("token");
             const response = await api.get(
-                "/appointments/gety",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/appointments/gety?page=${currentPage}&limit=10&search=${encodeURIComponent(search.trim())}`
             );
             setAppointments(response.data.data);
+            setTotalPages(
+
+                response.data.pagination.totalPages
+
+            );
         } catch (error) {
             console.error(error);
         } finally {
@@ -38,14 +40,9 @@ function Appointments() {
         if (!window.confirm("Delete this appointment?")) return;
 
         try {
-            const token = localStorage.getItem("token");
+            
             await api.delete(
-                `/appointments/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/appointments/${id}`
             );
             fetchAppointments();
         } catch (error) {
@@ -56,18 +53,7 @@ function Appointments() {
         }
     };
 
-    const filteredAppointments = appointments.filter((appointment) => {
-        const patientName = appointment.patient?.name?.toLowerCase() || "";
-        const doctorName = appointment.doctor?.name?.toLowerCase() || "";
-        const status = appointment.status?.toLowerCase() || "";
-        const searchText = search.toLowerCase();
-        
-        return (
-            patientName.includes(searchText) ||
-            doctorName.includes(searchText) ||
-            status.includes(searchText)
-        );
-    });
+    const filteredAppointments = appointments;
 
     if (loading) {
         return (
@@ -102,7 +88,10 @@ function Appointments() {
                             aria-label="Search appointments"
                             placeholder="Search by Patient, Doctor or Status..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         />
                     </div>
                 </div>
@@ -134,11 +123,10 @@ function Appointments() {
                                     <td>{appointment.appointmentDate?.substring(0, 10)}</td>
                                     <td>{appointment.appointmentTime}</td>
                                     <td>
-                                        <span className={`hms-badge ${
-                                            appointment.status === 'Completed' ? 'hms-badge-success' :
-                                            appointment.status === 'Cancelled' ? 'hms-badge-danger' :
-                                            'hms-badge-warning'
-                                        }`}>
+                                        <span className={`hms-badge ${appointment.status === 'Completed' ? 'hms-badge-success' :
+                                                appointment.status === 'Cancelled' ? 'hms-badge-danger' :
+                                                    'hms-badge-warning'
+                                            }`}>
                                             {appointment.status}
                                         </span>
                                     </td>
@@ -166,6 +154,15 @@ function Appointments() {
                             ))}
                         </tbody>
                     </table>
+                    <Pagination
+
+                        currentPage={currentPage}
+
+                        totalPages={totalPages}
+
+                        onPageChange={setCurrentPage}
+
+                    />
                 </div>
             )}
         </MainLayout>

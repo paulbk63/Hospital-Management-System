@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { toast } from "react-toastify";
 import ThemeToggle from "../components/ThemeToggle";
@@ -9,10 +9,12 @@ function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
+    const [loginError, setLoginError] = useState("");
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
+        setLoginError("");
 
         try {
             const response = await api.post("/users/login", {
@@ -26,7 +28,10 @@ function Login() {
             navigate("/dashboard");
         } catch (error) {
             console.error(error);
-            toast.error(error.response?.data?.message || "Login Failed");
+            const message = error.response?.data?.message ||
+                (error.response ? "Invalid email or password" : "Unable to connect to the server. Please try again.");
+            setLoginError(message);
+            toast.error(message);
         } finally {
             setLoading(false);
         }
@@ -47,6 +52,13 @@ function Login() {
                                 <h2 className="fw-bold">LifeinX Care</h2>
                                 <p className="text-muted">Secure Staff Login</p>
                             </div>
+
+                            {loginError && (
+                                <div className="hms-login-alert" role="alert" aria-live="assertive">
+                                    <i className="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                                    <span>{loginError}</span>
+                                </div>
+                            )}
 
                             <form className="hms-form" onSubmit={handleSubmit}>
                                 <div className="mb-3">
@@ -98,7 +110,13 @@ function Login() {
                                 </button>
                             </form>
 
-                            
+                            <Link
+                                to="/"
+                                className="hms-btn-outline hms-login-home-link"
+                            >
+                                <i className="bi bi-arrow-left me-2" aria-hidden="true"></i>
+                                Back to Home
+                            </Link>
 
                         </div>
                     </div>

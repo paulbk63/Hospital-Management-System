@@ -3,28 +3,30 @@ import { useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import api from "../services/api";
 import { toast } from "react-toastify";
+import Pagination from "../components/Pagination";
 
 function Medicines() {
     const [medicines, setMedicines] = useState([]);
     const [search, setSearch] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const [totalPages, setTotalPages] = useState(1);
     const navigate = useNavigate();
 
     useEffect(() => {
         fetchMedicines();
-    }, []);
+    }, [currentPage, search]);
 
     const fetchMedicines = async () => {
         try {
-            const token = localStorage.getItem("token");
+            
             const response = await api.get(
-                "/medicines",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/medicines?page=${currentPage}&limit=10&search=${encodeURIComponent(search.trim())}`
             );
             setMedicines(response.data.data);
+            setTotalPages(
+                response.data.pagination.totalPages
+            );
         } catch (error) {
             console.error(error);
             toast.error("Unable to fetch medicines");
@@ -37,14 +39,9 @@ function Medicines() {
         }
 
         try {
-            const token = localStorage.getItem("token");
+            
             await api.delete(
-                `/medicines/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/medicines/${id}`
             );
             toast.success("Medicine deleted successfully");
             fetchMedicines();
@@ -54,9 +51,7 @@ function Medicines() {
         }
     };
 
-    const filteredMedicines = medicines.filter((medicine) =>
-        medicine.name?.toLowerCase().includes(search.toLowerCase())
-    );
+    const filteredMedicines = medicines;
 
     return (
         <MainLayout>
@@ -83,7 +78,10 @@ function Medicines() {
                             aria-label="Search medicines"
                             placeholder="Search Medicine"
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         />
                     </div>
                 </div>
@@ -157,6 +155,15 @@ function Medicines() {
                             ))}
                         </tbody>
                     </table>
+                    <Pagination
+
+                        currentPage={currentPage}
+
+                        totalPages={totalPages}
+
+                        onPageChange={setCurrentPage}
+
+                    />
                 </div>
             )}
         </MainLayout>

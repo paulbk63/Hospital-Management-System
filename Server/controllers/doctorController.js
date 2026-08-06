@@ -1,4 +1,5 @@
 const Doctor = require("../models/Doctor");
+const { createSearchRegex } = require("../utils/search");
 
 const createDoctor = async (req,res) => {
     try {
@@ -23,25 +24,77 @@ const createDoctor = async (req,res) => {
     };
 
 
-const getAllDoctors = async (req,res) => {
+const getAllDoctors = async (req, res) => {
 
     try {
-        const doctors = await Doctor.find ();
 
-        res.status(200).json ({
+        const page = Math.max(parseInt(req.query.page) || 1, 1);
+
+const limit = Math.min(
+    Math.max(parseInt(req.query.limit) || 10, 1),
+    100
+);
+
+const skip = (page - 1) * limit;
+
+        const search = (req.query.search || "").trim();
+        const filter = search
+            ? {
+                $or: [
+                    { name: createSearchRegex(search) },
+                    { department: createSearchRegex(search) },
+                    { specialization: createSearchRegex(search) },
+                    { qualification: createSearchRegex(search) },
+                    { phone: createSearchRegex(search) },
+                    { email: createSearchRegex(search) }
+                ]
+            }
+            : {};
+
+        const totalDoctors = await Doctor.countDocuments(filter);
+
+        const doctors = await Doctor.find(filter)
+
+            .sort({ createdAt: -1 })
+
+            .skip(skip)
+
+            .limit(limit);
+
+        res.status(200).json({
+
             success: true,
-            count: doctors.length,
-            data: doctors
+
+            data: doctors,
+
+            pagination: {
+
+                currentPage: page,
+
+                totalPages: Math.ceil(totalDoctors / limit),
+
+                totalRecords: totalDoctors,
+
+                limit
+
+            }
+
         });
+
     }
 
-    catch(error)
-    {
+    catch (error) {
+
         res.status(500).json({
+
             success: false,
+
             message: error.message
+
         });
+
     }
+
 };
 
 const getDoctorById = async (req, res) => {
@@ -75,7 +128,7 @@ const updatedDoctor = async (req, res) => {
 
     try {
 
-        const updatedPatient = await Doctor.findByIdAndUpdate(
+        const updatedDoctor = await Doctor.findByIdAndUpdate(
             req.params.id,
             req.body,
             {
@@ -84,7 +137,7 @@ const updatedDoctor = async (req, res) => {
             }
         );
 
-        if (!updatedPatient) {
+        if (!updatedDoctor) {
             return res.status(404).json({
                 success: false,
                 message: "Doctor not found"

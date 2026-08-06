@@ -4,29 +4,28 @@ import MainLayout from "../layouts/MainLayout";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Pagination from "../components/Pagination";
+
 
 function Patients() {
     const [patients, setPatients] = useState([]);
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
-    useEffect(() => {
-        fetchPatients();
-    }, []);
+    useEffect(() => { fetchPatients(); }, [currentPage, search]);
 
     const fetchPatients = async () => {
         setLoading(true);
         try {
-            const token = localStorage.getItem("token");
             const response = await api.get(
-                "/patients/gety",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+
+                `/patients/gety?page=${currentPage}&limit=10&search=${encodeURIComponent(search.trim())}`
+
             );
             setPatients(response.data.data);
+            setTotalPages(response.data.pagination.totalPages);
         } catch (error) {
             console.error(error);
         } finally {
@@ -41,14 +40,9 @@ function Patients() {
         if (!confirmDelete) return;
 
         try {
-            const token = localStorage.getItem("token");
+           
             await api.delete(
-                `/patients/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/patients/${id}`
             );
             toast.success("Patient deleted successfully");
             fetchPatients();
@@ -60,9 +54,7 @@ function Patients() {
         }
     };
 
-    const filteredPatients = patients.filter((patient) =>
-        patient.name.toLowerCase().includes(search.toLowerCase())
-    );
+    const filteredPatients = patients;
 
     const navigate = useNavigate();
 
@@ -99,7 +91,10 @@ function Patients() {
                             aria-label="Search patients"
                             placeholder="Search patient..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         />
                     </div>
                 </div>
@@ -153,7 +148,25 @@ function Patients() {
                             ))}
                         </tbody>
                     </table>
+
+
+                    <Pagination
+
+                        currentPage={currentPage}
+
+                        totalPages={totalPages}
+
+                        onPageChange={setCurrentPage}
+
+                    />
                 </div>
+
+
+
+
+
+
+
             )}
         </MainLayout>
     );

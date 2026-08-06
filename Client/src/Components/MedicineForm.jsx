@@ -22,7 +22,6 @@ function MedicineForm({ isEdit = false }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const token = localStorage.getItem("token");
             const medicineData = {
                 name,
                 category,
@@ -35,22 +34,14 @@ function MedicineForm({ isEdit = false }) {
                 await api.put(
                     `/medicines/${id}`,
                     medicineData,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
+                    
                 );
                 toast.success("Medicine updated successfully");
             } else {
                 await api.post(
                     "/medicines",
                     medicineData,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
+
                 );
                 toast.success("Medicine added successfully");
             }
@@ -66,14 +57,8 @@ function MedicineForm({ isEdit = false }) {
 
     const fetchMedicine = async () => {
         try {
-            const token = localStorage.getItem("token");
             const response = await api.get(
-                `/medicines/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/medicines/${id}`
             );
             const medicine = response.data.data;
             setName(medicine.name);

@@ -1,4 +1,5 @@
 const Medicine = require("../models/Medicine");
+const { createSearchRegex } = require("../utils/search");
 const createMedicine = async (req, res) => {
 
     try {
@@ -37,17 +38,53 @@ const getAllMedicines = async (req, res) => {
 
     try {
 
-        const medicines = await Medicine.find()
+        const page = Math.max(parseInt(req.query.page) || 1, 1);
 
-            .sort({ createdAt: -1 });
+const limit = Math.min(
+    Math.max(parseInt(req.query.limit) || 10, 1),
+    100
+);
+
+        const skip = (page - 1) * limit;
+
+        const search = (req.query.search || "").trim();
+        const filter = search
+            ? {
+                $or: [
+                    { name: createSearchRegex(search) },
+                    { category: createSearchRegex(search) },
+                    { manufacturer: createSearchRegex(search) }
+                ]
+            }
+            : {};
+
+        const totalMedicines = await Medicine.countDocuments(filter);
+
+        const medicines = await Medicine.find(filter)
+
+            .sort({ createdAt: -1 })
+
+            .skip(skip)
+
+            .limit(limit);
 
         res.status(200).json({
 
             success: true,
 
-            count: medicines.length,
+            data: medicines,
 
-            data: medicines
+            pagination: {
+
+                currentPage: page,
+
+                totalPages: Math.ceil(totalMedicines / limit),
+
+                totalRecords: totalMedicines,
+
+                limit
+
+            }
 
         });
 
@@ -66,6 +103,7 @@ const getAllMedicines = async (req, res) => {
     }
 
 };
+
 
 const getMedicineById = async (req, res) => {
 

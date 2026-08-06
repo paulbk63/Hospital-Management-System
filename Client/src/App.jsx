@@ -22,6 +22,9 @@ import EditBill from "./pages/EditBill";
 import Medicines from "./pages/Medicines";
 import AddMedicine from "./pages/AddMedicine";
 import EditMedicine from "./pages/EditMedicine";
+import Profile from "./pages/Profile";
+import EditProfile from "./pages/EditProfile";
+import ChangePassword from "./pages/ChangePassword";
 
 
 function App() {
@@ -166,6 +169,38 @@ function App() {
           element={<EditMedicine />}
 
         />
+
+        <Route
+
+          path="/profile"
+
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+
+        />
+
+
+
+        <Route
+
+          path="/profile/edit"
+
+          element={<EditProfile />}
+
+        />
+
+        <Route
+
+          path="/profile/change-password"
+
+          element={<ChangePassword />}
+
+        />
+
+
 
       </Routes>
 

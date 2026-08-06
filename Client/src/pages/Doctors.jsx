@@ -4,30 +4,33 @@ import MainLayout from "../layouts/MainLayout";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Pagination from "../components/Pagination";
 
 function Doctors() {
     const [doctors, setDoctors] = useState([]);
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
     const navigate = useNavigate();
 
     useEffect(() => {
         fetchDoctors();
-    }, []);
+    }, [currentPage, search]);
 
     const fetchDoctors = async () => {
         try {
-            const token = localStorage.getItem("token");
+            
             const response = await api.get(
-                "/doctors/gety",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/doctors/gety?page=${currentPage}&limit=10&search=${encodeURIComponent(search.trim())}`
             );
             setDoctors(response.data.data);
+            setTotalPages(
+
+                response.data.pagination.totalPages
+
+            );
         } catch (error) {
             console.error(error);
         } finally {
@@ -39,14 +42,9 @@ function Doctors() {
         if (!window.confirm("Delete this doctor?")) return;
 
         try {
-            const token = localStorage.getItem("token");
+            
             await api.delete(
-                `/doctors/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/doctors/${id}`
             );
             toast.success("Doctor deleted successfully");
             fetchDoctors();
@@ -58,9 +56,7 @@ function Doctors() {
         }
     };
 
-    const filteredDoctors = doctors.filter((doctor) =>
-        doctor.name.toLowerCase().includes(search.toLowerCase())
-    );
+    const filteredDoctors = doctors;
 
     if (loading) {
         return (
@@ -94,7 +90,10 @@ function Doctors() {
                             aria-label="Search doctors"
                             placeholder="Search Doctor..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         />
                     </div>
                 </div>
@@ -150,6 +149,15 @@ function Doctors() {
                             ))}
                         </tbody>
                     </table>
+                    <Pagination
+
+                        currentPage={currentPage}
+
+                        totalPages={totalPages}
+
+                        onPageChange={setCurrentPage}
+
+                    />
                 </div>
             )}
         </MainLayout>

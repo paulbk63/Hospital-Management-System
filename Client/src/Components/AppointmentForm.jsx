@@ -16,22 +16,12 @@ function AppointmentForm({
 
     const fetchData = async () => {
         try {
-            const token = localStorage.getItem("token");
             const patientResponse = await api.get(
                 "/patients/gety",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
             );
             const doctorResponse = await api.get(
                 "/doctors/gety",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+
             );
 
             setPatients(patientResponse.data.data);

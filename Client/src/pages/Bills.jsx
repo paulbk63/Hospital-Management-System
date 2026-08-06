@@ -5,29 +5,32 @@ import api from "../services/api";
 import { toast } from "react-toastify";
 import { generateInvoice } from "../utils/pdfGenerator";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Pagination from "../components/Pagination";
 
 function Bills() {
     const navigate = useNavigate();
     const [bills, setBills] = useState([]);
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
         fetchBills();
-    }, []);
+    }, [currentPage, search]);
 
     const fetchBills = async () => {
         try {
-            const token = localStorage.getItem("token");
+            
             const response = await api.get(
-                "/bills",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/bills?page=${currentPage}&limit=10&search=${encodeURIComponent(search.trim())}`
             );
             setBills(response.data.data);
+            setTotalPages(
+
+    response.data.pagination.totalPages
+
+);
         } catch (error) {
             console.error(error);
             toast.error("Unable to load bills");
@@ -40,14 +43,9 @@ function Bills() {
         if (!window.confirm("Delete this bill?")) return;
 
         try {
-            const token = localStorage.getItem("token");
+            
             await api.delete(
-                `/bills/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/bills/${id}`
             );
             toast.success("Bill Deleted");
             fetchBills();
@@ -59,10 +57,7 @@ function Bills() {
         }
     };
 
-    const filteredBills = bills.filter((bill) =>
-        bill.billNumber.toLowerCase().includes(search.toLowerCase()) ||
-        bill.patient?.name.toLowerCase().includes(search.toLowerCase())
-    );
+    const filteredBills = bills;
 
     if (loading) {
         return (
@@ -96,7 +91,10 @@ function Bills() {
                             aria-label="Search bills"
                             placeholder="Search Bill..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setCurrentPage(1);
+                            }}
                         />
                     </div>
                 </div>
@@ -167,6 +165,16 @@ function Bills() {
                             ))}
                         </tbody>
                     </table>
+
+                    <Pagination
+
+    currentPage={currentPage}
+
+    totalPages={totalPages}
+
+    onPageChange={setCurrentPage}
+
+/>
                 </div>
             )}
         </MainLayout>

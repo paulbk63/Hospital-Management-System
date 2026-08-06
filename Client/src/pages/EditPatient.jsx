@@ -33,14 +33,9 @@ function EditPatient() {
 
     const fetchPatient = async () => {
         try {
-            const token = localStorage.getItem("token");
+            
             const response = await api.get(
-                `/patients/gety/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/patients/gety/${id}`
             );
 
             setFormData({
@@ -63,15 +58,10 @@ function EditPatient() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const token = localStorage.getItem("token");
+            
             await api.put(
                 `/patients/gety/${id}`,
-                formData,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                formData
             );
             toast.success("Patient Updated Successfully");
             navigate("/patients");

@@ -27,14 +27,9 @@ function EditDoctor() {
 
     const fetchDoctor = async () => {
         try {
-            const token = localStorage.getItem("token");
+            
             const response = await api.get(
-                `/doctors/gety/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                `/doctors/gety/${id}`
             );
             setFormData(response.data.data);
         } catch (error) {
@@ -53,16 +48,10 @@ function EditDoctor() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const token = localStorage.getItem("token");
+            
             await api.put(
                 `/doctors/gety/${id}`,
-                formData,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+                formData);
             toast.success("Doctor Details Updated Successfully");
             navigate("/doctors");
         } catch (error) {

@@ -1,7 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 
-function Navbar({ onMenuToggle = () => {} }) {
+function Navbar({ onMenuToggle = () => { } }) {
 
     const navigate = useNavigate();
     const storedUser = localStorage.getItem("user");
@@ -16,6 +16,13 @@ function Navbar({ onMenuToggle = () => {} }) {
 
     const roleLabel = roleLabels[user.role] || "Hospital Staff";
     const welcomeName = user.name || roleLabel;
+
+    const initials = (user.name || "User")
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .substring(0, 2)
+        .toUpperCase();
 
     const logout = () => {
         localStorage.removeItem("token");
@@ -50,28 +57,128 @@ function Navbar({ onMenuToggle = () => {} }) {
             </div>
 
             <div className="hms-topbar-right">
+
                 <span className="hms-date-display">
                     <i className="bi bi-calendar3 me-1" aria-hidden="true"></i>
                     {today}
                 </span>
+
                 <ThemeToggle />
-                <span className="hms-user-summary">
-                    <span className="hms-topbar-avatar">
-                        <i className="bi bi-person-fill"></i>
-                    </span>
-                    <span className="hms-user-copy">
-                        <strong>Welcome, {welcomeName}</strong>
-                        <small>{roleLabel} · Hospital Staff</small>
-                    </span>
-                </span>
+
+                <div className="dropdown">
+
                 <button
-                    type="button"
-                    className="hms-btn-outline hms-topbar-logout"
-                    onClick={logout}
+
+                    className="hms-account-toggle btn dropdown-toggle d-flex align-items-center border-0 bg-transparent"
+
+                    data-bs-toggle="dropdown"
+
+                    aria-expanded="false"
+
+                    aria-haspopup="menu"
+
+                    aria-label="Open account menu"
+
                 >
-                    <i className="bi bi-box-arrow-right"></i>
-                    <span>Logout</span>
+
+                    <div
+
+                        className="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2"
+
+                        style={{
+
+                            width: "42px",
+
+                            height: "42px",
+
+                            fontWeight: "bold"
+
+                        }}
+
+                    >
+
+                        {initials}
+
+                    </div>
+
+                    <div className="text-start">
+
+                        <strong>{welcomeName}</strong>
+
+                        <br />
+
+                        <small>{roleLabel}</small>
+
+                    </div>
+
                 </button>
+
+                <ul className="hms-account-menu dropdown-menu dropdown-menu-end shadow">
+
+                    <li>
+
+                        <Link
+
+                            className="dropdown-item"
+
+                            to="/profile"
+
+                        >
+
+                            <i className="bi bi-person-circle me-2"></i>
+
+                            My Profile
+
+                        </Link>
+
+                    </li>
+
+                    <li>
+
+                        <Link
+
+                            className="dropdown-item"
+
+                            to="/profile/change-password"
+
+                        >
+
+                            <i className="bi bi-key me-2"></i>
+
+                            Change Password
+
+                        </Link>
+
+                    </li>
+
+                    <li>
+
+                        <hr className="dropdown-divider" />
+
+                    </li>
+
+                    <li>
+
+                        <button
+
+                            className="dropdown-item text-danger"
+
+                            onClick={logout}
+
+                        >
+
+                            <i className="bi bi-box-arrow-right me-2"></i>
+
+                            Logout
+
+                        </button>
+
+                    </li>
+
+                </ul>
+
+                </div>
+
             </div>
 
         </header>

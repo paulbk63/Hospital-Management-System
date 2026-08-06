@@ -33,15 +33,10 @@ function AddPatient() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const token = localStorage.getItem("token");
+            
             await api.post(
                 "/patients/register",
-                formData,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+                formData
             );
             toast.success("Patient Added Successfully");
             navigate("/patients");

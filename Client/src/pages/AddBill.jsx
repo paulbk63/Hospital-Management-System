@@ -39,21 +39,11 @@ function AddBill() {
 
         try {
 
-            const token = localStorage.getItem("token");
+           
 
             const response = await api.get(
 
-                "/patients/gety",
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
+                "/patients/gety"
 
             );
 
@@ -89,23 +79,13 @@ function AddBill() {
 
         try {
 
-            const token = localStorage.getItem("token");
+            
 
             await api.post(
 
                 "/bills",
 
                 formData,
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
 
             );
 

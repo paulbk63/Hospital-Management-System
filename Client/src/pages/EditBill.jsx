@@ -43,21 +43,11 @@ function EditBill() {
 
         try {
 
-            const token = localStorage.getItem("token");
+            
 
             const response = await api.get(
 
-                "/patients/gety",
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
+                "/patients/gety"
 
             );
 
@@ -77,21 +67,10 @@ function EditBill() {
 
         try {
 
-            const token = localStorage.getItem("token");
 
             const response = await api.get(
 
-                `/bills/${id}`,
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
+                `/bills/${id}`
 
             );
 
@@ -141,23 +120,11 @@ function EditBill() {
 
         try {
 
-            const token = localStorage.getItem("token");
-
             await api.put(
 
                 `/bills/${id}`,
 
-                formData,
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
+                formData
 
             );
 

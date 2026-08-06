@@ -1,4 +1,6 @@
 const Bill = require("../models/Bill");
+const Patient = require("../models/Patient");
+const { createSearchRegex } = require("../utils/search");
 
 
 // Create Bill
@@ -105,19 +107,61 @@ const getAllBills = async (req, res) => {
 
     try {
 
-        const bills = await Bill.find()
+        const page = Math.max(parseInt(req.query.page) || 1, 1);
+
+const limit = Math.min(
+    Math.max(parseInt(req.query.limit) || 10, 1),
+    100
+);
+
+        const skip = (page - 1) * limit;
+
+        const search = (req.query.search || "").trim();
+        let filter = {};
+
+        if (search) {
+            const regex = createSearchRegex(search);
+            const matchingPatients = await Patient.find({ name: regex }).select("_id");
+
+            filter = {
+                $or: [
+                    { billNumber: regex },
+                    { paymentStatus: regex },
+                    { remarks: regex },
+                    { patient: { $in: matchingPatients.map((patient) => patient._id) } }
+                ]
+            };
+        }
+
+        const totalBills = await Bill.countDocuments(filter);
+
+        const bills = await Bill.find(filter)
 
             .populate("patient")
 
-            .sort({ createdAt: -1 });
+            .sort({ createdAt: -1 })
+
+            .skip(skip)
+
+            .limit(limit);
 
         res.status(200).json({
 
             success: true,
 
-            count: bills.length,
+            data: bills,
 
-            data: bills
+            pagination: {
+
+                currentPage: page,
+
+                totalPages: Math.ceil(totalBills / limit),
+
+                totalRecords: totalBills,
+
+                limit
+
+            }
 
         });
 
