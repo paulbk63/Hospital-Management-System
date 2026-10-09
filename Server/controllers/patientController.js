@@ -1,4 +1,5 @@
 const Patient = require("../models/Patient");
+const { createSearchRegex } = require("../utils/search");
 
 const createPatient = async (req,res) => {
     try {
@@ -23,27 +24,75 @@ const createPatient = async (req,res) => {
     };
 
 
-const getAllPatients = async (req,res) => {
+const getAllPatients = async (req, res) => {
 
     try {
-        const patients = await Patient.find ();
 
-        res.status(200).json ({
+        const page = parseInt(req.query.page) || 1;
+
+        const limit = parseInt(req.query.limit) || 10;
+
+        const search = (req.query.search || "").trim();
+        const filter = search
+            ? {
+                $or: [
+                    { name: createSearchRegex(search) },
+                    { phone: createSearchRegex(search) },
+                    { bloodGroup: createSearchRegex(search) },
+                    { gender: createSearchRegex(search) },
+                    { address: createSearchRegex(search) },
+                    { idProofNumber: createSearchRegex(search) }
+                ]
+            }
+            : {};
+
+        const skip = (page - 1) * limit;
+
+        const totalPatients = await Patient.countDocuments(filter);
+
+        const patients = await Patient.find(filter)
+
+            .sort({ createdAt: -1 })
+
+            .skip(skip)
+
+            .limit(limit);
+
+        res.status(200).json({
+
             success: true,
-            count: patients.length,
-            data: patients
+
+            data: patients,
+
+            pagination: {
+
+                currentPage: page,
+
+                totalPages: Math.ceil(totalPatients / limit),
+
+                totalRecords: totalPatients,
+
+                limit
+
+            }
+
         });
+
     }
 
-    catch(error)
-    {
+    catch (error) {
+
         res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-};
 
+            success: false,
+
+            message: error.message
+
+        });
+
+    }
+
+};
 const getPatientById = async (req, res) => {
     try {
 

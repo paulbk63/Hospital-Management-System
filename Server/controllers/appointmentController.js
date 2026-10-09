@@ -1,4 +1,7 @@
 const Appointment = require("../models/Appointment");
+const Patient = require("../models/Patient");
+const Doctor = require("../models/Doctor");
+const { createSearchRegex } = require("../utils/search");
 
 const createAppointment = async (req,res) => {
     try {
@@ -23,30 +26,99 @@ const createAppointment = async (req,res) => {
     };
 
 
-const getAllAppointments = async (req,res) => {
+const getAllAppointments = async (req, res) => {
 
     try {
-        const appointments = await Appointment.find()
+
+       const page = Math.max(parseInt(req.query.page) || 1, 1);
+
+const limit = Math.min(
+    Math.max(parseInt(req.query.limit) || 10, 1),
+    100
+);
+
+       const skip = (page - 1) * limit;
+
+        const search = (req.query.search || "").trim();
+        let filter = {};
+
+        if (search) {
+            const regex = createSearchRegex(search);
+            const [matchingPatients, matchingDoctors] = await Promise.all([
+                Patient.find({ name: regex }).select("_id"),
+                Doctor.find({ name: regex }).select("_id")
+            ]);
+
+            const searchConditions = [
+                { status: regex },
+                { reason: regex },
+                { appointmentTime: regex },
+                { patient: { $in: matchingPatients.map((patient) => patient._id) } },
+                { doctor: { $in: matchingDoctors.map((doctor) => doctor._id) } }
+            ];
+
+            const parsedDate = new Date(search);
+            if (!Number.isNaN(parsedDate.getTime())) {
+                const nextDate = new Date(parsedDate);
+                nextDate.setDate(nextDate.getDate() + 1);
+                searchConditions.push({
+                    appointmentDate: { $gte: parsedDate, $lt: nextDate }
+                });
+            }
+
+            filter = { $or: searchConditions };
+        }
+
+        const totalAppointments = await Appointment.countDocuments(filter);
+
+        const appointments = await Appointment.find(filter)
 
             .populate("patient")
 
-            .populate("doctor");
+            .populate("doctor")
 
-        res.status(200).json ({
+            .sort({ createdAt: -1 })
+
+            .skip(skip)
+
+            .limit(limit);
+
+        res.status(200).json({
+
             success: true,
-            count: appointments.length,
-            data: appointments
+
+            data: appointments,
+
+            pagination: {
+
+                currentPage: page,
+
+                totalPages: Math.ceil(totalAppointments / limit),
+
+                totalRecords: totalAppointments,
+
+                limit
+
+            }
+
         });
+
     }
 
-    catch(error)
-    {
+    catch (error) {
+
         res.status(500).json({
+
             success: false,
+
             message: error.message
+
         });
+
     }
+
 };
+
 
 const getAppointmentById = async (req, res) => {
     try {

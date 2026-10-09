@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import AppointmentForm from "../components/AppointmentForm";
 import api from "../services/api";
@@ -33,21 +33,11 @@ function EditAppointment() {
 
         try {
 
-            const token = localStorage.getItem("token");
+            
 
             const response = await api.get(
 
-                `/appointments/gety/${id}`,
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
+                `/appointments/gety/${id}`
 
             );
 
@@ -94,23 +84,13 @@ function EditAppointment() {
 
         try {
 
-            const token = localStorage.getItem("token");
+            
 
             await api.put(
 
                 `/appointments/gety/${id}`,
 
                 formData,
-
-                {
-
-                    headers: {
-
-                        Authorization: `Bearer ${token}`
-
-                    }
-
-                }
 
             );
 
@@ -138,11 +118,18 @@ function EditAppointment() {
 
         <MainLayout>
 
-            <h2 className="mb-4">
+            <div className="hms-page-header">
+                <h2 className="m-0">
+                    <i className="bi bi-pencil-square me-2"></i>
+                    Edit Appointment
+                </h2>
+                <Link to="/appointments" className="hms-btn-outline">
+                    <i className="bi bi-arrow-left"></i> Back
+                </Link>
+            </div>
 
-                Edit Appointment
-
-            </h2>
+            <div className="hms-card">
+                <div className="card-body">
 
             <AppointmentForm
 
@@ -154,7 +141,9 @@ function EditAppointment() {
 
                 buttonText="Update Appointment"
 
-            />
+                    />
+                </div>
+            </div>
 
         </MainLayout>
 

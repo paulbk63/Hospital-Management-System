@@ -1,71 +1,100 @@
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
-function Sidebar() {
-
-    const navigate = useNavigate();
-
-    const logout = () => {
-
-        localStorage.removeItem("token");
-
-        navigate("/");
-
-    };
+function Sidebar({ isOpen = false, onClose = () => {} }) {
 
     return (
 
-        <div
-            className="bg-dark text-white p-3"
-            style={{
-                width: "250px",
-                minHeight: "100vh"
-            }}
-        >
+        <aside className={`hms-sidebar ${isOpen ? "is-open" : ""}`} aria-label="Primary navigation">
 
-            <h3 className="mb-4">
-                🏥 HMS
-            </h3>
+            {/* Brand */}
+            <div className="hms-sidebar-brand">
+                <div className="d-flex align-items-center">
+                    <div className="hms-sidebar-brand-icon">
+                        <i className="bi bi-heart-pulse-fill"></i>
+                    </div>
+                    <div>
+                        <h5>LifeinX Care</h5>
+                        <small>Hospital Management</small>
+                    </div>
+                </div>
+            </div>
 
-            <ul className="nav flex-column">
+            {/* Navigation */}
+            <nav className="hms-sidebar-nav" aria-label="Hospital management">
 
-                <li className="nav-item">
-                    <Link className="nav-link text-white" to="/dashboard">
-                        🏠 Dashboard
-                    </Link>
-                </li>
+                <div className="hms-sidebar-label">Main Menu</div>
 
-                <li className="nav-item">
-                    <Link className="nav-link text-white" to="/patients">
-                        👥 Patients
-                    </Link>
-                </li>
+                <NavLink
+                    to="/dashboard"
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-speedometer2" aria-hidden="true"></i>
+                    Dashboard
+                </NavLink>
 
-                <li className="nav-item">
-                    <Link className="nav-link text-white" to="/doctors">
-                        👨‍⚕️ Doctors
-                    </Link>
-                </li>
+                <NavLink
+                    to="/patients"
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-people-fill" aria-hidden="true"></i>
+                    Patients
+                </NavLink>
 
-                <li className="nav-item">
-                    <Link className="nav-link text-white" to="/appointments">
-                        📅 Appointments
-                    </Link>
-                </li>
+                <NavLink
+                    to="/doctors"
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-heart-pulse-fill" aria-hidden="true"></i>
+                    Doctors
+                </NavLink>
 
-                <li className="nav-item mt-5">
+                <NavLink
+                    to="/appointments"
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-calendar-check-fill" aria-hidden="true"></i>
+                    Appointments
+                </NavLink>
 
-                    <button
-                        className="btn btn-danger w-100"
-                        onClick={logout}
-                    >
-                        🚪 Logout
-                    </button>
+                <div className="hms-sidebar-label">Finance & Inventory</div>
 
-                </li>
+                <NavLink
+                    to="/bills"
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-receipt" aria-hidden="true"></i>
+                    Billing
+                </NavLink>
 
-            </ul>
+                <NavLink
+                    to="/medicines"
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                        `hms-nav-link ${isActive ? "active" : ""}`
+                    }
+                >
+                    <i className="bi bi-capsule" aria-hidden="true"></i>
+                    Medicines
+                </NavLink>
 
-        </div>
+            </nav>
+
+        </aside>
 
     );
 

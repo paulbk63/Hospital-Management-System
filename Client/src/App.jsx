@@ -16,6 +16,16 @@ import EditDoctor from "./pages/EditDoctor";
 import AddAppointment from "./pages/AddAppointment";
 import EditAppointment from "./pages/EditAppointment";
 import Home from "./pages/Home";
+import Bills from "./pages/Bills";
+import AddBill from "./pages/AddBill";
+import EditBill from "./pages/EditBill";
+import Medicines from "./pages/Medicines";
+import AddMedicine from "./pages/AddMedicine";
+import EditMedicine from "./pages/EditMedicine";
+import Profile from "./pages/Profile";
+import EditProfile from "./pages/EditProfile";
+import ChangePassword from "./pages/ChangePassword";
+
 
 function App() {
   return (
@@ -108,6 +118,34 @@ function App() {
           }
         />
 
+
+        <Route
+          path="/bills"
+          element={
+            <ProtectedRoute>
+              <Bills />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/bills/add"
+          element={
+            <ProtectedRoute>
+              <AddBill />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/bills/edit/:id"
+          element={
+            <ProtectedRoute>
+              <EditBill />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="*" element={<NotFound />} />
 
         <Route
@@ -119,11 +157,60 @@ function App() {
           }
         />
 
+
+        <Route path="/medicines" element={<Medicines />} />
+
+        <Route path="/medicines/add" element={<AddMedicine />} />
+
+        <Route
+
+          path="/medicines/edit/:id"
+
+          element={<EditMedicine />}
+
+        />
+
+        <Route
+
+          path="/profile"
+
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+
+        />
+
+
+
+        <Route
+
+          path="/profile/edit"
+
+          element={<EditProfile />}
+
+        />
+
+        <Route
+
+          path="/profile/change-password"
+
+          element={<ChangePassword />}
+
+        />
+
+
+
       </Routes>
 
       <ToastContainer
         position="top-right"
         autoClose={3000}
+        newestOnTop
+        closeOnClick
+        pauseOnFocusLoss
+        pauseOnHover
       />
     </BrowserRouter>
   );

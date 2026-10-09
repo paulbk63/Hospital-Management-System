@@ -1,23 +1,40 @@
+import { useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 
 function MainLayout({ children }) {
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+    const closeSidebar = () => setIsSidebarOpen(false);
 
     return (
 
         <div className="d-flex">
 
-            <Sidebar />
+            <a className="hms-skip-link" href="#main-content">
+                Skip to main content
+            </a>
 
-            <div className="flex-grow-1">
+            <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
 
-                <Navbar />
+            {isSidebarOpen && (
+                <button
+                    type="button"
+                    className="hms-sidebar-backdrop"
+                    aria-label="Close navigation menu"
+                    onClick={closeSidebar}
+                />
+            )}
 
-                <div className="p-4">
+            <div className="hms-content">
+
+                <Navbar onMenuToggle={() => setIsSidebarOpen((open) => !open)} />
+
+                <main id="main-content" className="hms-content-body" tabIndex="-1">
 
                     {children}
 
-                </div>
+                </main>
 
             </div>
 
