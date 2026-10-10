@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import api from "../services/api";
 import { toast } from "react-toastify";
-import LoadingSpinner from "../components/LoadingSpinner";
-import Pagination from "../components/Pagination";
+import LoadingSpinner from "../Components/LoadingSpinner";
+import Pagination from "../Components/Pagination";
 
 function Appointments() {
     const navigate = useNavigate();

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import api from "../services/api";
 import { toast } from "react-toastify";
-import Pagination from "../components/Pagination";
+import Pagination from "../Components/Pagination";
 
 function Medicines() {
     const [medicines, setMedicines] = useState([]);

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { toast } from "react-toastify";
-import ThemeToggle from "../components/ThemeToggle";
+import ThemeToggle from "../Components/ThemeToggle";
 
 function Login() {
     const navigate = useNavigate();

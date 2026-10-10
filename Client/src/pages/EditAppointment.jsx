@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
-import AppointmentForm from "../components/AppointmentForm";
+import AppointmentForm from "../Components/AppointmentForm";
 import api from "../services/api";
 import { toast } from "react-toastify";
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
-import BillForm from "../components/BillForm";
+import BillForm from "../Components/BillForm";
 import api from "../services/api";
 import { toast } from "react-toastify";
 

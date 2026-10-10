@@ -3,8 +3,8 @@ import api from "../services/api";
 import MainLayout from "../layouts/MainLayout";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import LoadingSpinner from "../components/LoadingSpinner";
-import Pagination from "../components/Pagination";
+import LoadingSpinner from "../Components/LoadingSpinner";
+import Pagination from "../Components/Pagination";
 
 
 function Patients() {

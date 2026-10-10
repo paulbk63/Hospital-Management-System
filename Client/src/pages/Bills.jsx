@@ -4,8 +4,8 @@ import MainLayout from "../layouts/MainLayout";
 import api from "../services/api";
 import { toast } from "react-toastify";
 import { generateInvoice } from "../utils/pdfGenerator";
-import LoadingSpinner from "../components/LoadingSpinner";
-import Pagination from "../components/Pagination";
+import LoadingSpinner from "../Components/LoadingSpinner";
+import Pagination from "../Components/Pagination";
 
 function Bills() {
     const navigate = useNavigate();

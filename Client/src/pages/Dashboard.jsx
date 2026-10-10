@@ -1,8 +1,8 @@
 import MainLayout from "../layouts/MainLayout";
 import { useState, useEffect } from "react";
 import api from "../services/api";
-import BarChart from "../components/charts/BarChart";
-import PieChart from "../components/charts/PieChart";
+import BarChart from "../Components/charts/BarChart";
+import PieChart from "../Components/charts/PieChart";
 
 function Dashboard() {
     const [stats, setStats] = useState({

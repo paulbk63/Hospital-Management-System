@@ -1,5 +1,5 @@
 import MainLayout from "../layouts/MainLayout";
-import MedicineForm from "../components/MedicineForm";
+import MedicineForm from "../Components/MedicineForm";
 import { Link } from "react-router-dom";
 
 function AddMedicine() {
